@@ -10,6 +10,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:title" content="RIDAN Cafeicultura · Portal do Produtor">
 <meta property="og:description" content="Acompanhe sua lavoura: visitas, plano de ação, análises e documentos.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RIDAN Cafeicultura">
+<meta property="og:image" content="https://produtor.ridancafeicultura.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Portal do Produtor RIDAN Cafeicultura: acompanhe visitas, plano de ação, análises e documentos da sua lavoura.">
 <title>RIDAN Cafeicultura · Portal do Produtor</title>
 <link rel="icon" href="bird.webp">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -210,9 +217,50 @@ footer img{width:min(230px,60vw);margin:0 auto 14px}
 footer b{color:#f2eee6}
 .upd{display:inline-flex;align-items:center;gap:6px}
 .upd i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block;box-shadow:0 0 0 3px var(--okbg)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;text-align:center}.nums b{display:block;font:700 30px Sora;color:var(--gold2)}.nums b.uf{font-size:20px;padding:6px 0}.nums span{font-size:12.5px;color:var(--mut)}
+.team{display:grid;gap:16px;margin-top:6px}@media(min-width:620px){.team{grid-template-columns:1fr 1fr}}.tm1{display:flex;gap:14px;align-items:center}
 .feat{display:grid;gap:14px;margin-top:6px}@media(min-width:620px){.feat{grid-template-columns:1fr 1fr}}
 .ft{display:flex;gap:12px;align-items:flex-start}.ft .fe{width:42px;height:42px;border-radius:12px;background:var(--goldbg);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
 .btn.ig{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888);color:#fff;padding:12px 22px}
+.jafiz{margin-top:10px;background:var(--okbg);color:var(--ok);padding:8px 14px;font-size:13.5px;border-radius:12px}
+.jafiz svg{width:16px;height:16px}
+.feito{margin-top:10px;background:var(--okbg);color:var(--ok);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:600;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.lnk{color:var(--gold2);font-weight:700;font-size:13px;text-decoration:underline;white-space:nowrap}
+.okconf{margin-top:14px;background:rgba(60,141,90,.18);color:#8fd3a5;border-radius:12px;padding:10px 14px;font-weight:700;font-size:14px}
+.aval{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.stars{display:flex;gap:4px;margin:6px 0 4px}
+.stars .st{font-size:30px;line-height:1;color:var(--line);transition:transform .15s,color .15s}
+.stars .st.on{color:var(--gold)}.stars .st:active{transform:scale(1.25)}
+.big2{justify-content:center;font-size:40px;color:var(--line)}.big2 .on{color:var(--gold)}
+textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:var(--bg);color:var(--ink);resize:vertical}
+.audio{background:linear-gradient(135deg,var(--goldbg),var(--card))}
+.ava.sm2{width:46px;height:46px;font-size:18px}
+.player{display:flex;align-items:center;gap:12px;margin-top:14px}
+.play{width:48px;height:48px;border-radius:50%;background:var(--black);color:var(--gold);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.play svg{width:20px;height:20px}
+.wave{flex:1;display:flex;align-items:center;gap:2px;height:34px}
+.wave i{flex:1;border-radius:3px;background:var(--gold);opacity:.35;transition:opacity .2s}
+.wave i.on{opacity:1}
+.tocando .wave i{animation:wv 1s ease-in-out infinite alternate}.tocando .wave i:nth-child(3n){animation-delay:.2s}.tocando .wave i:nth-child(3n+1){animation-delay:.4s}
+@keyframes wv{to{transform:scaleY(.6)}}
+.tm{font-size:12.5px;color:var(--mut);font-weight:700;min-width:34px;text-align:right}
+.cmp{--x:50%;position:relative;margin-top:12px;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--line);user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .dep{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
+.cmp .lin{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.4);pointer-events:none}
+.cmp .lin span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:#fff;color:#1a1408;display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.cmp .lb1,.cmp .lb2{position:absolute;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;pointer-events:none}
+.cmp .lb1{left:10px}.cmp .lb2{right:10px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.map{position:relative;height:300px;overflow:hidden;background:#e8e4da}
+.map .tile{position:absolute;width:256px;height:256px;max-width:none}
+.pin{position:absolute;width:22px;height:22px;margin:-22px 0 0 -11px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--c);border:3px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.osm{position:absolute;right:6px;bottom:4px;font-size:10px;background:rgba(255,255,255,.8);padding:1px 5px;border-radius:4px;color:#333}
+.pop{position:absolute;left:10px;right:10px;bottom:10px;background:var(--card);border-radius:14px;padding:10px;display:flex;gap:10px;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:14px}
+.pop img{width:70px;height:70px;border-radius:10px;object-fit:cover;flex:none}
+.pop[hidden]{display:none}
+.seg.cal button{padding:6px 12px;font-size:13px}
+.dicas{margin:10px 0 12px;padding-left:20px}.dicas li{margin:6px 0}
 .jr{display:flex;gap:12px;padding:8px 0}
 .jr .ic{width:34px;height:34px;border-radius:50%;background:var(--goldbg);display:flex;align-items:center;justify-content:center;flex:none;font-size:16px}
 @media (min-width:700px){.hero h1{font-size:36px}.stats{grid-template-columns:repeat(4,1fr)}}
@@ -259,7 +307,10 @@ const ICO={
  flask:'<path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/>',
  share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>',
  drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
- refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>'
+ refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',
+ play:'<path d="M7 4.5v15l13-7.5z" fill="currentColor"/>',
+ pause:'<rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor"/>',
+ wa2:'<path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z"/>'
 };
 const I=(k,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICO[k]||''}</svg>`;
 
@@ -292,14 +343,22 @@ function apresentacao(){
   <h1>Sua lavoura, acompanhada de perto.</h1>
   <p style="color:#d8d1c3;max-width:520px;margin:0 auto;font-size:15.5px;animation:rise .9s .24s both">Um espaço exclusivo para cada produtor atendido pela RIDAN Cafeicultura acompanhar a evolução da sua lavoura, atualizado a cada visita dos nossos consultores.</p>
  </div></header>
- <main class="wrap lift" style="min-height:calc(100vh - 380px);display:flex;flex-direction:column"><div class="stack">
+ <main class="wrap lift"><div class="stack">
   <div class="card"><h2 style="font-size:19px">O que o produtor encontra aqui</h2><div class="feat">${F.map(([e,t,d])=>`<div class="ft"><div class="fe">${e}</div><div><b>${t}</b><div class="sm mut">${d}</div></div></div>`).join('')}</div></div>
+  <div id="lnum"></div>
   <div class="card next"><div class="k">Já é cliente RIDAN?</div><div class="d" style="font-size:19px">Abra o link enviado pelo seu consultor</div><div style="color:#cfc7b7;font-size:14.5px">Cada produtor recebe pelo WhatsApp um endereço pessoal e exclusivo, com o nome dele. Não encontrou? Peça ao seu consultor um novo link.</div></div>
   <div class="card" style="text-align:center"><h2 style="font-size:19px">Conheça a RIDAN Cafeicultura</h2><p class="mut sm" style="margin:0 0 14px">Consultoria técnica em cafeicultura no Nordeste. Acompanhe nosso trabalho, dicas de manejo e resultados no campo.</p>
-   <a class="btn ig" href="https://www.instagram.com/ridancafeicultura/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@ridancafeicultura</a></div>
+   <div class="btns" style="justify-content:center"><a class="btn wa" href="https://wa.me/5584976048803?text=${encodeURIComponent('Olá! Vim pelo Portal do Produtor e quero ser atendido pela RIDAN Cafeicultura.')}" target="_blank" rel="noopener">${I('wa')}Quero ser atendido</a>
+   <a class="btn ig" href="https://www.instagram.com/ridancafeicultura/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@ridancafeicultura</a></div></div>
+  <div id="lteam"></div>
  </div>
- <footer style="margin-top:auto;padding-top:30px;position:relative;top:34px"><img src="logo-hg.webp" alt="RIDAN Cafeicultura"><div><b>Consultoria em cafeicultura</b></div><div style="margin-top:6px">© ${new Date().getFullYear()} RIDAN Cafeicultura</div></footer></main>`;
+ <footer><img src="logo-hg.webp" alt="RIDAN Cafeicultura"><div><b>Consultoria em cafeicultura</b></div><div style="margin-top:6px">© ${new Date().getFullYear()} RIDAN Cafeicultura</div></footer></main>`;
  const b=$('#boot');if(b){b.style.opacity='0';setTimeout(()=>b.remove(),500)}
+ fetch(API+'?stats=1').then(r=>r.ok?r.json():null).then(st=>{if(!st)return;
+  const nums=[[st.produtores,'produtores acompanhados',5],[st.municipios,'municípios atendidos',3],[st.visitas,'visitas técnicas realizadas',20]].filter(x=>x[0]>=x[2]);
+  if(nums.length||(st.estados||[]).length)$('#lnum').innerHTML=`<div class="card nums">${nums.map(([n,t])=>`<div><b data-count="${n}">0</b><span>${t}</span></div>`).join('')}${(st.estados||[]).length?`<div><b class="uf">${st.estados.map(esc).join(' · ')}</b><span>estados com atendimento</span></div>`:''}</div>`;
+  if((st.equipe||[]).length)$('#lteam').innerHTML=`<div class="card"><h2 style="font-size:19px">Nossa equipe</h2><div class="team">${st.equipe.map(c=>`<div class="tm1">${c.foto?`<img class="ava" src="${esc(c.foto)}" alt="">`:`<div class="ava">${esc(first(c.nome)[0]||'R')}</div>`}<div><b>${esc(c.nome)}</b><div class="sm mut">${esc(c.formacao||'')}</div>${c.crea?`<div class="xs mut">CREA ${esc(c.crea)}</div>`:''}${c.bio?`<div class="xs" style="margin-top:4px">${esc(c.bio)}</div>`:''}</div></div>`).join('')}</div></div>`;
+  fx()}).catch(()=>{});
 }
 function erroTela(code){
  const msg=code==='invalido'?['Este link não está mais ativo','Peça ao seu consultor da RIDAN Cafeicultura um link novo para acompanhar sua lavoura.']:
@@ -324,6 +383,7 @@ function derive(){
  D.nAnal=(D.solo||[]).length+(D.agua||[]).length+(D.foliar||[]).length;
  D.cons=(D.equipe||[]).find(c=>c.id===D.produtor.consultorId)||(D.equipe||[])[0]||null;
  D.consById=Object.fromEntries((D.equipe||[]).map(c=>[c.id,c]));
+ D.audioV=D.realizadas.find(x=>x.audio&&U(x.audio.arquivo))||null;
 }
 
 /* ---------- render ---------- */
@@ -389,7 +449,7 @@ async function clima(){const slot=$('#wxslot');if(!slot)return;try{const c=await
  setTimeout(()=>$$('.days .rain i',slot).forEach(i=>i.style.height=i.dataset.h+'px'),120);
  }catch(e){console.warn(e)}}
 
-function go(t,silent){tab=t;$$('.page').forEach(x=>x.classList.toggle('on',x.dataset.p===t));if(!silent)setTimeout(fx,30);$$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));if(!silent)window.scrollTo({top:0,behavior:'smooth'});}
+function go(t,silent){tab=t;if(t==='lavoura')setTimeout(desenhaMapa,60);$$('.page').forEach(x=>x.classList.toggle('on',x.dataset.p===t));if(!silent)setTimeout(fx,30);$$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));if(!silent)window.scrollTo({top:0,behavior:'smooth'});}
 
 /* ---------- Início ---------- */
 function ring(pct){const r=40,c=2*Math.PI*r;return`<div class="ring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="${r}" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="48" cy="48" r="${r}" fill="none" stroke="url(#gg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-pct/100)}" style="transition:stroke-dashoffset 1.2s"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#c99a45"/><stop offset="1" stop-color="#e3bc72"/></linearGradient></defs></svg><div class="n">${Math.round(pct)}%<small>do plano</small></div></div>`}
@@ -406,6 +466,7 @@ function pgInicio(){
   nx=`<div class="card next"><div class="k">Próxima visita</div><div class="d">${cap(DIAS[P(prox.data).getDay()])}, ${fdl(prox.data)}</div>
   <div style="color:#cfc7b7">${esc(prox.tipo)}${prox.hora?' · às '+esc(prox.hora):''}${cs.length?' · com '+esc(cs.join(' e ')):''}</div>
   <span class="c">${n===0?'É hoje!':n===1?'Amanhã':'Faltam '+n+' dias'}</span>
+  ${confirmaBox(prox)}
   <div class="btns"><button class="btn ghost" id="ics">${I('cal')}Salvar na minha agenda</button></div></div>`}
  else if(D.proxRet){nx=`<div class="card next"><div class="k">Próximo retorno previsto</div><div class="d">${cap(MESL[P(D.proxRet).getMonth()])} de ${P(D.proxRet).getFullYear()}</div><div style="color:#cfc7b7">Seu consultor vai combinar a data certinha com você.</div></div>`}
  const ult=D.realizadas[0];
@@ -419,6 +480,7 @@ function pgInicio(){
    <div class="stat"><b data-count="${D.nobs}">0</b><span>observaç${D.nobs===1?'ão':'ões'} de campo</span></div>
    <div class="stat"><b data-count="${D.fotos.length}">0</b><span>foto${D.fotos.length===1?'':'s'} da lavoura</span></div>
    <div class="stat"><b data-count="${D.nAnal}">0</b><span>análise${D.nAnal===1?'':'s'}</span></div></div></div>
+ ${D.audioV?`<div class="sec" style="margin-top:0">${audioCard(D.audioV)}</div>`:''}
  ${nx}
  <div id="wxslot"></div>
  ${D.acoesPend.length?`<div class="sec"><div class="sec-h"><h2>✅ O que fazer agora</h2></div><div class="card">${D.acoesPend.map(acaoRow).join('')}</div></div>`:''}
@@ -427,15 +489,16 @@ function pgInicio(){
   <div class="card"><button class="vcard" data-vis="${esc(ult.id)}"><div class="row"><div class="dt">${fdl(ult.data)}</div><span class="sp"></span>${I('chev')}</div>
   <div class="sm mut">${esc(ult.tipo)}${(ult.obs||[]).length?' · '+ult.obs.length+' observaç'+(ult.obs.length===1?'ão':'ões'):''}</div>
   ${ult.conclusao||ult.relatorio?`<p>${esc(ult.conclusao||ult.relatorio)}</p>`:''}
-  ${fotosUlt.length?`<div class="thumbs">${fotosUlt.slice(0,4).map(f=>`<img src="${esc(U(f))}" alt="" loading="lazy">`).join('')}${fotosUlt.length>4?`<div class="more">+${fotosUlt.length-4}</div>`:''}</div>`:''}</button></div></div>`:''}
+  ${fotosUlt.length?`<div class="thumbs">${fotosUlt.slice(0,4).map(f=>`<img src="${esc(U(f))}" alt="" loading="lazy">`).join('')}${fotosUlt.length>4?`<div class="more">+${fotosUlt.length-4}</div>`:''}</div>`:''}</button>${estrelas(ult)}</div></div>`:''}
  <div class="sec"><div class="sec-h"><h2>Sua equipe RIDAN</h2></div><div class="stack">${(D.equipe||[]).length?D.equipe.map(consCard).join(''):consCard(D.cons)}</div></div>
+ ${calendario()}
  ${jornada()}
  </div>`}
 function acaoRow(a){const n=a.prazo?dias(a.prazo):null;const st=a.st;
  const badge=st==='feito'?'<span class="pill p-ok">Concluída</span>':st==='nao'?'<span class="pill p-mut">Não se aplica</span>':n==null?'':n<0?`<span class="pill p-bad">Prazo era ${fd(a.prazo)}</span>`:n<=7?`<span class="pill p-warn">Até ${fd(a.prazo)}</span>`:`<span class="pill p-gold">Até ${fd(a.prazo)}</span>`;
  const tm=TEMAS[a.o.tema]||TEMAS.geral;
  return`<div class="acao${st==='feito'?' done':''}"><div class="chk ${st==='feito'?'ok':st==='nao'?'no':''}">${st==='feito'?I('check'):''}</div><div class="sp"><div class="t">${esc(a.t)}</div>
- <div class="meta">${badge}<span class="tema xs"><i style="background:${tm.c}"></i>${esc(tm.n)}</span>${a.o.talhao?`<span class="xs mut">· ${esc(a.o.talhao)}</span>`:''}</div>${a.res?`<div class="xs mut" style="margin-top:4px">${esc(a.res)}</div>`:''}</div></div>`}
+ <div class="meta">${badge}<span class="tema xs"><i style="background:${tm.c}"></i>${esc(tm.n)}</span>${a.o.talhao?`<span class="xs mut">· ${esc(a.o.talhao)}</span>`:''}</div>${a.res?`<div class="xs mut" style="margin-top:4px">${esc(a.res)}</div>`:''}${acaoResp(a)}</div></div>`}
 function manRow(m){const it=(m.itens||[]).map(i=>[i.produto,i.dose&&i.dose+' '+(i.unid||'')].filter(Boolean).join(' · ')).filter(Boolean);
  return`<div class="acao"><div class="chk"></div><div class="sp"><div class="t">${esc(m.operacao||m.titulo||'Manejo')}</div>${it.length?`<div class="sm" style="margin-top:2px">${it.map(esc).join('<br>')}</div>`:''}<div class="meta"><span class="pill p-gold">Recomendado em ${fd(m.data)}</span>${m.talhao?`<span class="xs mut">${esc(m.talhao)}</span>`:''}</div>${m.obs?`<div class="xs mut" style="margin-top:4px">${esc(m.obs)}</div>`:''}</div></div>`}
 function jornada(){
@@ -473,12 +536,14 @@ function abrirVisita(id){const v=(D.visitas||[]).find(x=>x.id===id);if(!v)return
   return`<div class="obs"><div class="row" style="flex-wrap:wrap;gap:6px 10px"><span class="tema"><i style="background:${m.c}"></i>${m.e} ${esc(m.n)}</span>${o.sev&&SEV[o.sev]?`<span class="pill ${SEV[o.sev][1]}">Intensidade ${SEV[o.sev][0].toLowerCase()}</span>`:''}${o.talhao?`<span class="xs mut">${I('pin','i')} ${esc(o.talhao)}</span>`:''}</div>
   ${o.texto?`<p>${esc(o.texto)}</p>`:''}
   ${fs.length?`<div class="gal">${fs.map(f=>{fotos.push({f,o,v});return`<img src="${esc(U(f))}" alt="" loading="lazy" data-lb="v" data-i="${fotos.length-1}">`}).join('')}</div>`:''}
-  ${o.acao?`<div class="reco ${o.acao.st==='feito'?'':'w'}"><h4>${o.acao.st==='feito'?'✅ Ação concluída':'👉 Ação combinada'}</h4><div>${esc(o.acao.t)}${o.acao.prazo?` <span class="xs mut">· prazo ${fd(o.acao.prazo)}</span>`:''}</div>${o.acao.res?`<div class="xs mut" style="margin-top:4px">${esc(o.acao.res)}</div>`:''}</div>`:''}</div>`}).join('');
+  ${o.acao?`<div class="reco ${o.acao.st==='feito'?'':'w'}"><h4>${o.acao.st==='feito'?'✅ Ação concluída':'👉 Ação combinada'}</h4><div>${esc(o.acao.t)}${o.acao.prazo?` <span class="xs mut">· prazo ${fd(o.acao.prazo)}</span>`:''}</div>${o.acao.res?`<div class="xs mut" style="margin-top:4px">${esc(o.acao.res)}</div>`:''}${v.status==='realizada'?acaoResp({...o.acao,o,v}):''}</div>`:''}</div>`}).join('');
  sheet(`${cap(v.tipo)} · ${fd(v.data)}`,`<div class="stack">
+  ${audioCard(v,'Recado desta visita')}
   ${v.conclusao||v.relatorio?`<div><div class="xs mut b" style="margin-bottom:6px;letter-spacing:.06em;text-transform:uppercase">Resumo do consultor</div><p class="quote">${esc(v.conclusao||v.relatorio)}</p></div>`:''}
   ${obsH?`<div class="card">${obsH}</div>`:''}
   ${v.retorno&&v.retorno>=TODAY()?`<div class="card row">${I('cal')}<div>Retorno previsto para <b>${MESL[P(v.retorno).getMonth()]} de ${P(v.retorno).getFullYear()}</b></div></div>`:''}
   ${rel&&U(rel.arquivo)?`<a class="btn dark" style="width:100%" href="${esc(U(rel.arquivo))}" target="_blank" rel="noopener">${I('doc')}Abrir o relatório completo (PDF)</a>`:''}
+  ${v.status==='realizada'?`<div class="card" style="padding-top:4px">${estrelas(v,true)}</div>`:''}
  </div>`,{fotos});
 }
 
@@ -536,6 +601,7 @@ function pgLavoura(){const p=D.produtor;
  ${tal.length?`<div class="sec"><div class="sec-h"><h2>Talhões</h2><span class="sp"></span><span class="xs mut">${tal.length}</span></div><div class="tal">${tal.map(t=>`<div class="card"><div class="row"><h3>${esc(t.nome)}</h3><span class="sp"></span>${t.irrigado==='nao'?'<span class="pill p-mut">Sequeiro</span>':'<span class="pill p-ok">💧 Irrigado</span>'}</div>
   <div class="sm mut" style="margin-top:6px">${esc([t.variedade,t.especie].filter(Boolean).join(' · '))}</div>
   <div class="meta">${[t.area&&t.area+' ha',t.plantas&&Number(String(t.plantas).replace(/\D/g,'')).toLocaleString('pt-BR')+' plantas',t.plantio&&'plantio '+t.plantio,t.espLinha&&t.espPlanta&&t.espLinha+' × '+t.espPlanta+' m',t.prodEsp&&'meta '+t.prodEsp+' sc/ha'].filter(Boolean).map(x=>`<span class="pill p-gold">${esc(x)}</span>`).join('')}</div></div>`).join('')}</div></div>`:''}
+ ${mapa()}${antesDepois()}
  ${soloH}${folH}${aguaH}
  ${!soloH&&!folH&&!aguaH?`<div class="card empty"><img src="bird.webp" alt="">As análises de solo, folha e água aparecem aqui assim que forem feitas.</div>`:''}
  </div>`}
@@ -597,6 +663,91 @@ function ics(){const v=D.prox;if(!v)return;const d=v.data.replace(/-/g,'');const
 async function compartilhar(){const url=location.href;try{if(navigator.share){await navigator.share({title:'Minha lavoura · RIDAN Cafeicultura',url});return}}catch{return}
  try{await navigator.clipboard.writeText(url);toast('Link copiado')}catch{prompt('Copie o link:',url)}}
 function toast(m){const t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0b0b0b;color:#e3bc72;padding:10px 18px;border-radius:99px;font-weight:700;z-index:80;box-shadow:0 6px 20px rgba(0,0,0,.3)';document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+
+/* ---------- respostas do produtor (já fiz, confirmar visita, avaliação) ---------- */
+const RESP=()=>{const m={};for(const r of D.respostas||[]){if(r.tipo==='acao')m['a_'+r.obsId]=r;else if(r.tipo==='confirma')m['c_'+r.visitaId]=r;else if(r.tipo==='avaliacao')m['v_'+r.visitaId]=r}return m};
+async function enviar(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:TOKEN,...body})});if(!r.ok)throw new Error('falha');const j=await r.json();if(!j.ok)throw new Error('falha');return j.resposta}
+function guardaResp(x){const tp=x.tipo;D.respostas=(D.respostas||[]).filter(r=>!(r.tipo===tp&&(tp==='acao'?r.obsId===x.obsId:r.visitaId===x.visitaId)));D.respostas.push({tipo:tp,visitaId:x.visitaId,obsId:x.obsId||'',feito:!!x.feito,nota:x.nota||0,texto:x.texto||'',em:x.em})}
+function acaoResp(a){const r=RESP()['a_'+a.o.id];if(a.st!=='pend')return'';
+ if(r&&r.feito)return`<div class="feito"><span>👍 Você marcou como feito em ${fd(r.em.slice(0,10))}. Seu consultor vai conferir na próxima visita.</span><button class="lnk" data-resp="desfeito" data-v="${esc(a.v.id)}" data-o="${esc(a.o.id)}">Desfazer</button></div>`;
+ return`<button class="btn jafiz" data-resp="feito" data-v="${esc(a.v.id)}" data-o="${esc(a.o.id)}">${I('check')}Já fiz</button>`}
+function confirmaBox(v){const r=RESP()['c_'+v.id];
+ return r?`<div class="okconf">✅ Presença confirmada em ${fd(r.em.slice(0,10))}. Até lá!</div>`:`<button class="btn gold" data-resp="confirma" data-v="${esc(v.id)}">${I('check')}Confirmar que estarei lá</button>`}
+function estrelas(v,big){const r=RESP()['v_'+v.id];const n=r?r.nota:0;
+ return`<div class="aval${big?' big':''}" data-aval="${esc(v.id)}"><div class="xs mut b" style="letter-spacing:.06em;text-transform:uppercase">${r?'Sua avaliação desta visita':'Como foi esta visita?'}</div>
+ <div class="stars">${[1,2,3,4,5].map(i=>`<button class="st${i<=n?' on':''}" data-nota="${i}" aria-label="${i} estrela${i>1?'s':''}">★</button>`).join('')}</div>
+ ${r?`<div class="xs mut">${r.texto?'“'+esc(r.texto)+'” · ':''}Obrigado pelo retorno! Toque nas estrelas para mudar.</div>`:'<div class="xs mut">Sua opinião ajuda a melhorar o atendimento.</div>'}</div>`}
+function avaliar(vid,nota){const r=RESP()['v_'+vid];
+ sheet('Avaliar a visita',`<div class="stack"><div class="card" style="text-align:center"><div class="stars big2">${[1,2,3,4,5].map(i=>`<span class="${i<=nota?'on':''}">★</span>`).join('')}</div>
+  <div class="b" style="margin-top:6px">${['','Precisa melhorar','Regular','Boa','Muito boa','Excelente!'][nota]}</div></div>
+  <label class="card" style="display:block"><div class="b sm" style="margin-bottom:8px">Quer deixar um comentário? (opcional)</div><textarea id="avtxt" rows="3" maxlength="600" placeholder="Conte o que achou da visita…">${esc(r?.texto||'')}</textarea></label>
+  <button class="btn gold" style="width:100%" id="avok">Enviar avaliação</button></div>`);
+ $('#avok').onclick=async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Enviando…';try{guardaResp(await enviar({acao:'avalia',visitaId:vid,nota,texto:$('#avtxt').value.trim()}));history.back();rerender();toast('Obrigado pela avaliação! 💛')}catch{b.disabled=false;b.textContent='Tentar de novo';toast('Sem conexão. Tente de novo.')}}}
+function rerender(){const y=scrollY;render();scrollTo(0,y)}
+document.addEventListener('click',async e=>{
+ const st=e.target.closest('[data-aval] [data-nota]');if(st){avaliar(st.closest('[data-aval]').dataset.aval,+st.dataset.nota);return}
+ const b=e.target.closest('[data-resp]');if(!b)return;const acao=b.dataset.resp;b.disabled=true;
+ try{const x=await enviar({acao,visitaId:b.dataset.v,obsId:b.dataset.o||''});guardaResp(x);if(navigator.vibrate)navigator.vibrate(30);
+  if($('.sheet'))history.back();setTimeout(rerender,60);
+  toast(acao==='feito'?'Ótimo! Avisamos seu consultor. 👏':acao==='confirma'?'Presença confirmada! ✅':'Pronto, desfeito.')}
+ catch{b.disabled=false;toast('Sem conexão. Tente de novo.')}
+});
+
+/* ---------- recado em áudio ---------- */
+function audioCard(v,titulo){if(!v||!v.audio||!U(v.audio.arquivo))return'';const c=D.consById[v.audio.por]||D.consById[(v.consultores||[])[0]]||D.cons;const f=c&&U(c.foto);
+ return`<div class="card audio" data-audio="${esc(U(v.audio.arquivo))}"><div class="row">${f?`<img class="ava sm2" src="${esc(f)}" alt="">`:'<div class="ava sm2">🎙️</div>'}<div class="sp"><div class="xs mut b" style="letter-spacing:.06em;text-transform:uppercase">${titulo||'Recado do seu consultor'}</div><div class="b">${esc(c?.nome||'RIDAN Cafeicultura')}</div><div class="xs mut">Visita de ${fdl(v.data)}</div></div></div>
+ <div class="player"><button class="play" aria-label="Ouvir">${I('play')}</button><div class="wave">${Array.from({length:36},(_,i)=>`<i style="height:${8+Math.round(Math.abs(Math.sin(i*1.7+v.data.length))*22)}px"></i>`).join('')}</div><span class="tm">${v.audio.dur?mmss(v.audio.dur):''}</span></div></div>`}
+const mmss=s=>`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,'0')}`;
+let AUD=null;
+document.addEventListener('click',e=>{const pb=e.target.closest('.audio .play');if(!pb)return;const card=pb.closest('.audio');const url=card.dataset.audio;
+ if(AUD&&AUD.card===card){if(AUD.a.paused)AUD.a.play();else AUD.a.pause();return}
+ if(AUD){AUD.a.pause();AUD.card.classList.remove('tocando')}
+ const a=new Audio(url);AUD={a,card};const bars=$$('.wave i',card),tm=$('.tm',card);
+ a.addEventListener('play',()=>{card.classList.add('tocando');pb.innerHTML=I('pause')});a.addEventListener('pause',()=>{card.classList.remove('tocando');pb.innerHTML=I('play')});
+ a.addEventListener('timeupdate',()=>{const k=a.duration?a.currentTime/a.duration:0;bars.forEach((b,i)=>b.classList.toggle('on',i/bars.length<k));tm.textContent=mmss(a.currentTime)});
+ a.addEventListener('ended',()=>{bars.forEach(b=>b.classList.remove('on'));tm.textContent=a.duration?mmss(a.duration):''});
+ a.play().catch(()=>toast('Não foi possível tocar o áudio.'))});
+
+/* ---------- antes e depois por talhão ---------- */
+function antesDepois(){const g={};
+ for(const v of D.realizadas.slice().reverse())for(const o of v.obs||[]){const t=String(o.talhao||'').trim();if(!t)continue;const fs=(o.fotos||[]).filter(U);if(!fs.length)continue;const k=t.toLowerCase();(g[k]=g[k]||{nome:t,porData:{}});const pd=g[k].porData;(pd[v.data]=pd[v.data]||[]).push(...fs)}
+ const lista=Object.values(g).map(x=>({nome:x.nome,datas:Object.keys(x.porData).sort(),porData:x.porData})).filter(x=>x.datas.length>=2);
+ if(!lista.length)return'';
+ return`<div class="sec"><div class="sec-h"><h2>📸 Antes e depois</h2></div><div class="stack">${lista.map((x,i)=>{const a=x.datas[0],b=x.datas[x.datas.length-1];
+  return`<div class="card"><div class="row"><h3>${esc(x.nome)}</h3><span class="sp"></span><span class="xs mut">${x.datas.length} visitas com fotos</span></div>
+  <div class="cmp" data-cmp="${i}"><img src="${esc(U(x.porData[a][0]))}" alt="Antes"><div class="dep"><img src="${esc(U(x.porData[b][0]))}" alt="Depois"></div><div class="lin"><span>⟷</span></div>
+  <span class="lb1">${fd(a)}</span><span class="lb2">${fd(b)}</span><input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois"></div>
+  <div class="xs mut" style="margin-top:8px">Arraste para comparar a primeira e a última foto deste talhão.</div></div>`}).join('')}</div></div>`}
+document.addEventListener('input',e=>{const r=e.target.closest('.cmp input');if(!r)return;const c=r.closest('.cmp');c.style.setProperty('--x',r.value+'%')});
+
+/* ---------- mapa da propriedade (OpenStreetMap) ---------- */
+function mapa(){const pts=[];for(const v of D.realizadas)for(const o of v.obs||[])if(o.gps)pts.push({...o.gps,o,v});
+ if(!pts.length)return'';
+ return`<div class="sec"><div class="sec-h"><h2>🗺️ Mapa da propriedade</h2></div><div class="card" style="padding:0;overflow:hidden"><div class="map" id="mapa"></div>
+ <div style="padding:12px 16px" class="xs mut">Cada ponto é uma observação feita na lavoura. Toque para ver. ${[...new Set(pts.map(p=>p.o.tema))].map(t=>{const m=TEMAS[t]||TEMAS.geral;return`<span class="tema xs" style="margin-right:8px"><i style="background:${m.c}"></i>${esc(m.n)}</span>`}).join('')}</div></div></div>`}
+function desenhaMapa(){const box=$('#mapa');if(!box||box.dataset.ok)return;const W=box.clientWidth,H=box.clientHeight;if(!W)return;box.dataset.ok=1;
+ const pts=[];for(const v of D.realizadas)for(const o of v.obs||[])if(o.gps)pts.push({...o.gps,o,v});
+ const lx=lng=>(lng+180)/360,ly=lat=>{const r=lat*Math.PI/180;return(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2};
+ const xs=pts.map(p=>lx(p.lng)),ys=pts.map(p=>ly(p.lat));const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ let z=18;while(z>3&&((x1-x0)*256*2**z>W*.7||(y1-y0)*256*2**z>H*.7))z--;
+ const S=256*2**z,cx=(x0+x1)/2*S,cy=(y0+y1)/2*S,ox=cx-W/2,oy=cy-H/2;const n=2**z;let h='';
+ for(let tx=Math.floor(ox/256);tx<=Math.floor((ox+W)/256);tx++)for(let ty=Math.floor(oy/256);ty<=Math.floor((oy+H)/256);ty++){if(ty<0||ty>=n)continue;h+=`<img class="tile" referrerpolicy="strict-origin-when-cross-origin" src="https://tile.openstreetmap.org/${z}/${((tx%n)+n)%n}/${ty}.png" style="left:${tx*256-ox}px;top:${ty*256-oy}px" alt="">`}
+ h+=pts.map((p,i)=>{const m=TEMAS[p.o.tema]||TEMAS.geral;return`<button class="pin" data-pin="${i}" style="left:${lx(p.lng)*S-ox}px;top:${ly(p.lat)*S-oy}px;--c:${m.c}" aria-label="${esc(m.n)}"></button>`}).join('');
+ h+='<small class="osm">© OpenStreetMap</small><div class="pop" hidden></div>';box.innerHTML=h;box._pts=pts}
+document.addEventListener('click',e=>{const pn=e.target.closest('.pin');const box=$('#mapa');if(!box)return;const pop=$('.pop',box);if(!pn){if(e.target.closest('#mapa'))pop.hidden=true;return}
+ const p=box._pts[+pn.dataset.pin];const m=TEMAS[p.o.tema]||TEMAS.geral;const f=(p.o.fotos||[]).filter(U)[0];
+ pop.innerHTML=`${f?`<img src="${esc(U(f))}" alt="">`:''}<div><b>${m.e} ${esc(m.n)}</b>${p.o.talhao?' · '+esc(p.o.talhao):''}<div class="xs mut">${fd(p.v.data)}</div>${p.o.texto?`<div class="xs" style="margin-top:4px">${esc(String(p.o.texto).slice(0,140))}</div>`:''}<button class="lnk" data-vis="${esc(p.v.id)}">Ver a visita</button></div>`;pop.hidden=false});
+
+/* ---------- calendário do café ---------- */
+let calMes=new Date().getMonth()+1;
+function calendario(){const C=D.calendario;if(!C||!C.meses||!Object.keys(C.meses).length)return'';
+ const ms=Object.keys(C.meses).map(Number).sort((a,b)=>a-b);if(!C.meses[calMes])calMes=ms.find(m=>m>=calMes)||ms[0];const x=C.meses[calMes];
+ return`<div class="sec" id="calsec"><div class="sec-h"><h2>📆 ${esc(C.titulo||'Calendário do café')}</h2></div><div class="card">
+ <div class="seg cal">${ms.map(m=>`<button class="${m===calMes?'on':''}" data-cal="${m}">${cap(MES[m-1])}</button>`).join('')}</div>
+ <h3 style="margin-top:6px">${cap(MESL[calMes-1])}${x.fase?` · <span style="color:var(--gold2)">${esc(x.fase)}</span>`:''}</h3>
+ ${(x.dicas||[]).length?`<ul class="dicas">${x.dicas.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:''}
+ <div class="xs mut">Orientações gerais da RIDAN. Para a sua lavoura, siga sempre o plano do seu consultor.</div></div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cal]');if(!b)return;calMes=+b.dataset.cal;const s=$('#calsec');if(s){s.outerHTML=calendario();const nb=$('#calsec .seg.cal .on');nb&&nb.scrollIntoView({inline:'center',block:'nearest'})}});
 
 /* ---------- eventos ---------- */
 document.addEventListener('click',e=>{

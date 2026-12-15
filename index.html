@@ -13,7 +13,7 @@
 <title>RIDAN Cafeicultura · Portal do Produtor</title>
 <link rel="icon" href="bird.webp">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="manifest" href="manifest.json">
+
 <style>
 @font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format('woff2')}
@@ -210,6 +210,9 @@ footer img{width:min(230px,60vw);margin:0 auto 14px}
 footer b{color:#f2eee6}
 .upd{display:inline-flex;align-items:center;gap:6px}
 .upd i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block;box-shadow:0 0 0 3px var(--okbg)}
+.feat{display:grid;gap:14px;margin-top:6px}@media(min-width:620px){.feat{grid-template-columns:1fr 1fr}}
+.ft{display:flex;gap:12px;align-items:flex-start}.ft .fe{width:42px;height:42px;border-radius:12px;background:var(--goldbg);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.btn.ig{background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888);color:#fff;padding:12px 22px}
 .jr{display:flex;gap:12px;padding:8px 0}
 .jr .ic{width:34px;height:34px;border-radius:50%;background:var(--goldbg);display:flex;align-items:center;justify-content:center;flex:none;font-size:16px}
 @media (min-width:700px){.hero h1{font-size:36px}.stats{grid-template-columns:repeat(4,1fr)}}
@@ -266,8 +269,7 @@ function getToken(){
  if(!t){const seg=decodeURIComponent(location.pathname.split('/').filter(Boolean).pop()||'');if(seg&&!/\.html?$/i.test(seg)&&seg!=='portal')t=seg}
  if(!t){const q=new URLSearchParams(location.search);t=q.get('t')||q.get('p')||''}
  t=t.trim();
- if(t){try{localStorage.setItem('ridan-portal-t',t)}catch{}}
- else{try{t=localStorage.getItem('ridan-portal-t')||''}catch{}}
+ try{localStorage.removeItem('ridan-portal-t')}catch{}
  return t;
 }
 const TOKEN=getToken();
@@ -280,6 +282,24 @@ async function load(){
  if(r.status===404)throw{code:'invalido'};
  if(!r.ok)throw{code:'falha'};
  return r.json();
+}
+function apresentacao(){
+ document.title='RIDAN Cafeicultura · Portal do Produtor';document.body.style.paddingBottom='0';
+ const F=[['📅','Visitas técnicas','Data da próxima visita e o histórico de tudo o que foi visto na lavoura, com fotos.'],['✅','Plano de ação','O que fazer em cada talhão, com prazos, e o que já foi concluído.'],['🧪','Análises e recomendações','Solo, folha e água explicados de um jeito fácil, com a evolução ao longo do tempo.'],['📂','Documentos','Relatórios, recomendações e laudos sempre à mão, em PDF.'],['🌦️','Tempo na propriedade','Previsão de 7 dias e chuva esperada para a sua região.'],['💬','Contato direto','Fale com o seu consultor pelo WhatsApp com um toque.']];
+ $('#app').innerHTML=`<header class="hero" style="padding-bottom:64px"><div class="bgi"></div><div class="wrap">
+  <div style="height:26px"></div><img class="brand" src="logo-v.webp" alt="RIDAN Cafeicultura">
+  <div class="rule">Portal do Produtor</div>
+  <h1>Sua lavoura, acompanhada de perto.</h1>
+  <p style="color:#d8d1c3;max-width:520px;margin:0 auto;font-size:15.5px;animation:rise .9s .24s both">Um espaço exclusivo para cada produtor atendido pela RIDAN Cafeicultura acompanhar a evolução da sua lavoura, atualizado a cada visita dos nossos consultores.</p>
+ </div></header>
+ <main class="wrap lift" style="min-height:calc(100vh - 380px);display:flex;flex-direction:column"><div class="stack">
+  <div class="card"><h2 style="font-size:19px">O que o produtor encontra aqui</h2><div class="feat">${F.map(([e,t,d])=>`<div class="ft"><div class="fe">${e}</div><div><b>${t}</b><div class="sm mut">${d}</div></div></div>`).join('')}</div></div>
+  <div class="card next"><div class="k">Já é cliente RIDAN?</div><div class="d" style="font-size:19px">Abra o link enviado pelo seu consultor</div><div style="color:#cfc7b7;font-size:14.5px">Cada produtor recebe pelo WhatsApp um endereço pessoal e exclusivo, com o nome dele. Não encontrou? Peça ao seu consultor um novo link.</div></div>
+  <div class="card" style="text-align:center"><h2 style="font-size:19px">Conheça a RIDAN Cafeicultura</h2><p class="mut sm" style="margin:0 0 14px">Consultoria técnica em cafeicultura no Nordeste. Acompanhe nosso trabalho, dicas de manejo e resultados no campo.</p>
+   <a class="btn ig" href="https://www.instagram.com/ridancafeicultura/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@ridancafeicultura</a></div>
+ </div>
+ <footer style="margin-top:auto;padding-top:30px;position:relative;top:34px"><img src="logo-hg.webp" alt="RIDAN Cafeicultura"><div><b>Consultoria em cafeicultura</b></div><div style="margin-top:6px">© ${new Date().getFullYear()} RIDAN Cafeicultura</div></footer></main>`;
+ const b=$('#boot');if(b){b.style.opacity='0';setTimeout(()=>b.remove(),500)}
 }
 function erroTela(code){
  const msg=code==='invalido'?['Este link não está mais ativo','Peça ao seu consultor da RIDAN Cafeicultura um link novo para acompanhar sua lavoura.']:
@@ -313,6 +333,7 @@ function render(){
  const loc=[p.municipio&&p.municipio.trim()+(p.uf?' / '+p.uf:''),p.propriedade].filter(Boolean);
  const desde=p.desde?P(p.desde):null;
  document.title=`${p.nome} · RIDAN Cafeicultura`;
+ if(!$('link[rel=manifest]')){try{const base=location.origin+'/';const m={name:'Minha lavoura · RIDAN',short_name:'Minha lavoura',start_url:location.href,scope:base,display:'standalone',background_color:'#0b0b0b',theme_color:'#0b0b0b',icons:[{src:base+'icon-192.png',sizes:'192x192',type:'image/png'},{src:base+'icon-512.png',sizes:'512x512',type:'image/png'}]};const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m));document.head.appendChild(l)}catch{}}
  $('#app').innerHTML=`
  <div class="topbar" id="topbar"><div class="wrap"><img src="logo-hg.webp" alt="RIDAN Cafeicultura"><span class="who">${esc(p.nome)}</span></div></div>
  <header class="hero"><div class="bgi" id="herobg"></div><div class="wrap">
@@ -590,6 +611,7 @@ document.addEventListener('click',e=>{
 /* ---------- início e atualização automática ---------- */
 let ultimo=0;
 async function boot(silent){
+ if(!TOKEN){apresentacao();return}
  try{const d=await load();D=d;URLS=d.urls||{};derive();const y=scrollY;render();if(silent)scrollTo(0,y);ultimo=Date.now();
   try{localStorage.setItem('ridan-portal-cache',JSON.stringify({t:TOKEN,d}))}catch{}}
  catch(err){if(silent)return;

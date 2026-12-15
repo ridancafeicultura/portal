@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="RIDAN Cafeicultura · Portal do Produtor">
+<meta property="og:description" content="Acompanhe sua lavoura: visitas, plano de ação, análises e documentos.">
+<title>RIDAN Cafeicultura · Portal do Produtor</title>
+<link rel="icon" href="bird.webp">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(fonts/figtree-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Sora;font-weight:700;font-display:swap;src:url(fonts/sora-latin-700-normal.woff2) format('woff2')}
+:root{
+ --gold:#e3bc72;--gold2:#c99a45;--goldbg:#faf3e3;--ink:#1d1b17;--mut:#6f695e;--line:#ebe5d8;--bg:#f6f3ec;--card:#fff;--black:#0b0b0b;
+ --ok:#3c8d5a;--okbg:#e7f3ea;--warn:#c98a2c;--warnbg:#fbf0dc;--bad:#c0392b;--badbg:#fae6e3;--blue:#2f6fd0;
+ --r:20px;--sh:0 1px 2px rgba(30,25,15,.05),0 6px 24px rgba(30,25,15,.06);
+ --safe-b:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){:root{--ink:#f2eee6;--mut:#a59e90;--line:#2b2822;--bg:#0f0e0c;--card:#191714;--goldbg:#2a2417;--okbg:#17271c;--warnbg:#2b2214;--badbg:#2e1916;--sh:0 1px 2px rgba(0,0,0,.3)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.5 Figtree,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{padding-bottom:calc(84px + var(--safe-b))}
+h1,h2,h3,.sora{font-family:Sora,Figtree,sans-serif;letter-spacing:-.01em}
+h2{font-size:19px;margin:0 0 12px}
+h3{font-size:15.5px;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+img{display:block;max-width:100%}
+svg.i{width:18px;height:18px;flex:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+.mut{color:var(--mut)}.xs{font-size:12.5px}.sm{font-size:13.5px}.b{font-weight:700}
+.row{display:flex;align-items:center;gap:10px}.sp{flex:1}
+/* loading / erro */
+#boot{position:fixed;inset:0;background:var(--black);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;z-index:99;transition:opacity .5s}
+#boot img{width:96px;animation:pulse 1.6s ease-in-out infinite}
+#boot p{color:#bfb7a6;margin:0;font-size:14px}
+@keyframes pulse{50%{transform:scale(1.07);opacity:.75}}
+.erro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:var(--black);color:#eee;gap:14px}
+.erro img.l{width:190px;margin-bottom:12px}.erro h1{font-size:22px;margin:0;color:var(--gold)}.erro p{max-width:360px;color:#bdb5a5;margin:0}
+/* hero */
+.hero{position:relative;color:#fff;background:#0b0b0b;overflow:hidden;padding:calc(env(safe-area-inset-top,0px) + 18px) 0 70px}
+.hero:before{content:"";position:absolute;inset:0;background:url(cafezal.webp) center/cover;opacity:.42;transform:scale(1.05)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,11,.55),rgba(11,11,11,.35) 40%,rgba(11,11,11,.92))}
+.hero .wrap{position:relative;z-index:1}
+.hero .logo{height:34px;width:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.4))}
+.hero .tag{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-top:34px}
+.hero h1{font-size:30px;line-height:1.15;margin:6px 0 6px}
+.hero .loc{color:#d8d1c3;font-size:14.5px;display:flex;flex-wrap:wrap;gap:6px 14px}
+.hero .loc span{display:inline-flex;align-items:center;gap:5px}
+.hero svg.i{width:15px;height:15px;opacity:.85}
+.since{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:rgba(227,188,114,.14);border:1px solid rgba(227,188,114,.35);color:#f3dfb4;border-radius:99px;padding:6px 12px 6px 8px;font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
+.since img{width:22px}
+/* cartões */
+.lift{margin-top:-48px;position:relative;z-index:2}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px;border:1px solid var(--line)}
+.stack>*+*{margin-top:14px}
+.sec{margin-top:26px}
+.sec-h{display:flex;align-items:baseline;gap:8px;margin:0 2px 10px}
+.sec-h h2{margin:0}.sec-h .sp{flex:1}.sec-h a,.sec-h button{color:var(--gold2);font-weight:700;font-size:13.5px;text-decoration:none}
+/* progresso */
+.prog{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.ring{width:96px;height:96px;position:relative}
+.ring svg{width:96px;height:96px;transform:rotate(-90deg)}
+.ring .n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Sora;font-weight:700;font-size:22px;line-height:1}
+.ring .n small{font:600 10.5px Figtree;color:var(--mut);margin-top:4px;letter-spacing:.04em;text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--bg);border-radius:14px;padding:10px 12px}
+.stat b{font-family:Sora;font-size:20px;display:block;line-height:1.1}
+.stat span{font-size:12px;color:var(--mut)}
+/* consultor */
+.cons{display:flex;gap:14px;align-items:center}
+.ava{width:58px;height:58px;border-radius:50%;object-fit:cover;background:var(--goldbg);flex:none;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font:700 20px Sora;color:var(--gold2)}
+.cons .nm{font-weight:700;font-size:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:11px 16px;font-weight:700;font-size:14.5px;text-decoration:none;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.wa{background:#1f9d55;color:#fff}.btn.gold{background:var(--gold);color:#1a1408}.btn.ghost{background:var(--bg);color:var(--ink)}.btn.dark{background:var(--black);color:var(--gold)}
+.btn svg{width:18px;height:18px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btns .btn{flex:1;min-width:140px}
+/* próxima visita */
+.next{background:linear-gradient(135deg,#17140e,#0b0b0b);color:#fff;border:0;position:relative;overflow:hidden}
+.next:after{content:"";position:absolute;right:-30px;top:-20px;width:170px;height:130px;background:url(bird.webp) center/contain no-repeat;opacity:.13}
+.next .k{color:var(--gold);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.next .d{font-family:Sora;font-size:22px;font-weight:700;margin:6px 0 2px}
+.next .c{display:inline-block;margin-top:10px;background:rgba(227,188,114,.16);color:var(--gold);border-radius:99px;padding:4px 12px;font-weight:700;font-size:13px}
+.next .btn.ghost{background:rgba(255,255,255,.09);color:#fff}
+/* plano de ação */
+.acao{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.acao:first-of-type{border-top:0;padding-top:2px}
+.chk{width:24px;height:24px;border-radius:8px;border:2px solid var(--gold);flex:none;margin-top:1px;display:flex;align-items:center;justify-content:center}
+.chk.ok{background:var(--ok);border-color:var(--ok)}.chk.ok svg{width:14px;height:14px;color:#fff}
+.chk.no{border-color:var(--mut);opacity:.6}
+.acao .t{font-weight:600}
+.acao.done .t{text-decoration:line-through;color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:99px;padding:2px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-ok{background:var(--okbg);color:var(--ok)}.p-warn{background:var(--warnbg);color:var(--warn)}.p-bad{background:var(--badbg);color:var(--bad)}.p-mut{background:var(--bg);color:var(--mut)}.p-gold{background:var(--goldbg);color:var(--gold2)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;align-items:center}
+/* visitas */
+.tl{position:relative;padding-left:22px}
+.tl:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl-i{position:relative;margin-bottom:14px}
+.tl-i:before{content:"";position:absolute;left:-20px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px var(--bg)}
+.tl-i.fut:before{background:var(--bg);border:2px solid var(--gold)}
+.vcard{display:block;width:100%;text-align:left}
+.vcard .dt{font-family:Sora;font-weight:700;font-size:16px}
+.vcard p{margin:8px 0 0;color:var(--mut);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.thumbs{display:flex;gap:6px;margin-top:10px;overflow:hidden}
+.thumbs img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;background:var(--line)}
+.thumbs .more{width:64px;height:64px;border-radius:12px;background:var(--goldbg);color:var(--gold2);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.tema{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px}
+.tema i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.obs{border-top:1px solid var(--line);padding:14px 0}
+.obs:first-child{border-top:0;padding-top:4px}
+.obs p{margin:8px 0 0;white-space:pre-wrap}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:10px}
+.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--line);cursor:zoom-in}
+.quote{background:var(--goldbg);border-left:4px solid var(--gold);border-radius:0 14px 14px 0;padding:12px 14px;margin:0;white-space:pre-wrap}
+/* lavoura */
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.kv div{background:var(--bg);border-radius:14px;padding:10px 12px}
+.kv span{display:block;font-size:12px;color:var(--mut)}.kv b{font-size:15.5px}
+.tal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.tal .card{padding:14px}
+.bar{margin:12px 0 0}
+.bar .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
+.bar .top b{font-family:Sora}
+.track{position:relative;height:8px;border-radius:99px;margin-top:6px;display:flex;overflow:hidden;gap:2px}
+.track i{flex:1;opacity:.28}
+.barwrap .dot{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--card);border:3px solid var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.barwrap{position:relative;padding:4px 0}
+.hint{font-size:12.5px;color:var(--mut);margin-top:3px}
+.reco{background:var(--okbg);border-radius:14px;padding:12px 14px;margin-top:12px}
+.reco h4{margin:0 0 4px;font-size:14px}
+.reco.w{background:var(--warnbg)}
+.chart{width:100%;height:auto;margin-top:6px}
+.seg{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{border-radius:99px;padding:7px 14px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:13.5px;white-space:nowrap}
+.seg button.on{background:var(--black);color:var(--gold);border-color:var(--black)}
+/* documentos */
+.doc{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);text-decoration:none}
+.doc:first-child{border-top:0}
+.doc .ic{width:44px;height:44px;border-radius:12px;background:var(--goldbg);color:var(--gold2);display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+.doc .ic img{width:100%;height:100%;object-fit:cover}
+.doc .ic svg{width:22px;height:22px}
+.doc .t{font-weight:600;line-height:1.3;word-break:break-word}
+.doc .go{color:var(--gold2)}
+.empty{text-align:center;padding:26px 10px;color:var(--mut)}
+.empty img{width:70px;margin:0 auto 10px;opacity:.5}
+/* nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(11,11,11,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:8px 8px calc(8px + var(--safe-b));display:flex;justify-content:center}
+nav.tabs .in{display:flex;max-width:520px;width:100%;justify-content:space-around}
+nav.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;color:#9a9284;font-size:11.5px;font-weight:600;padding:6px 10px;border-radius:14px;min-width:68px}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs button.on{color:var(--gold);background:rgba(227,188,114,.1)}
+.ptitle{padding:16px 18px}.ptitle h2{margin:0;font-size:20px}.ptitle p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.page{display:none;animation:fade .35s ease}.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+/* folha / sheet */
+.sheet{position:fixed;inset:0;z-index:40;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.5);animation:bg .25s}
+@keyframes bg{from{background:rgba(0,0,0,0)}}
+.sheet .box{background:var(--bg);width:100%;max-width:760px;max-height:92vh;border-radius:24px 24px 0 0;overflow:auto;animation:up .3s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(20px + var(--safe-b))}
+@keyframes up{from{transform:translateY(60%)}}
+.sheet .hd{position:sticky;top:0;background:var(--bg);padding:10px 16px 12px;z-index:1;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.sheet .hd:before{content:"";position:absolute;top:6px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:9px;background:var(--line)}
+.sheet .hd h2{margin:10px 0 0;font-size:18px;flex:1}
+.sheet .x{width:36px;height:36px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;margin-top:10px}
+.sheet .bd{padding:16px}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:60;background:#000;display:flex;align-items:center;justify-content:center;touch-action:pan-y}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;user-select:none}
+.lb .x,.lb .pv,.lb .nx{position:absolute;color:#fff;background:rgba(255,255,255,.12);width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.lb .x{top:calc(14px + env(safe-area-inset-top,0px));right:14px}.lb .pv{left:12px;top:50%}.lb .nx{right:12px;top:50%}
+.lb .cap{position:absolute;bottom:0;left:0;right:0;padding:16px 18px calc(18px + var(--safe-b));background:linear-gradient(transparent,rgba(0,0,0,.85));color:#eee;font-size:14px}
+footer{margin:34px 0 10px;text-align:center;color:var(--mut);font-size:12.5px}
+footer img{width:44px;margin:0 auto 8px;opacity:.8}
+.upd{display:inline-flex;align-items:center;gap:6px}
+.upd i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block;box-shadow:0 0 0 3px var(--okbg)}
+.jr{display:flex;gap:12px;padding:8px 0}
+.jr .ic{width:34px;height:34px;border-radius:50%;background:var(--goldbg);display:flex;align-items:center;justify-content:center;flex:none;font-size:16px}
+@media (min-width:700px){.hero h1{font-size:36px}.stats{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div id="boot"><img src="bird.webp" alt=""><p>Preparando sua página…</p></div>
+<div id="app"></div>
+<script>
+'use strict';
+const API='https://izkascraksqwzhjetmpb.supabase.co/functions/v1/portal';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{if(v==null)return null;const s=String(v).replace(/\s/g,'').replace(',','.');if(s==='')return null;const n=parseFloat(s);return isFinite(n)?n:null};
+const fmt=(n,d=1)=>n==null?'–':n.toLocaleString('pt-BR',{maximumFractionDigits:d,minimumFractionDigits:0});
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const MESL=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const DIAS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const P=d=>{const[a,m,x]=String(d||'').slice(0,10).split('-').map(Number);return new Date(a,(m||1)-1,x||1)};
+const fd=d=>d?String(d).slice(0,10).split('-').reverse().join('/'):'';
+const fdl=d=>{if(!d)return'';const x=P(d);return`${x.getDate()} de ${MESL[x.getMonth()]} de ${x.getFullYear()}`};
+const fds=d=>{if(!d)return'';const x=P(d);return`${x.getDate()} ${MES[x.getMonth()]}`};
+const TODAY=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const dias=d=>Math.round((P(d)-P(TODAY()))/864e5);
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):'';
+const first=n=>String(n||'').trim().split(/\s+/)[0]||'';
+const TEMAS={pragas:{n:'Pragas',c:'#c0392b',e:'🐛'},doencas:{n:'Doenças',c:'#8a5aa8',e:'🍂'},daninhas:{n:'Plantas daninhas',c:'#8a6d3b',e:'🌾'},nutricao:{n:'Nutrição',c:'#c98a2c',e:'🌱'},irrigacao:{n:'Irrigação',c:'#2f6fd0',e:'💧'},solo:{n:'Solo',c:'#7d786d',e:'🟫'},fenologia:{n:'Fenologia / florada',c:'#3c8d5a',e:'🌼'},clima:{n:'Clima',c:'#4f8fa8',e:'⛅'},colheita:{n:'Colheita e pós-colheita',c:'#a8432f',e:'☕'},geral:{n:'Observação geral',c:'#6d6a62',e:'📝'}};
+const SEV={baixa:['Baixa','p-ok'],media:['Média','p-warn'],alta:['Alta','p-bad']};
+const MODS={particular:'Atendimento particular',sebrae:'Programa Sebrae',saobraz:'Programa São Braz'};
+const ICO={
+ pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ leaf:'<path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19 13 11"/>',
+ home:'<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ doc:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+ sprout:'<path d="M12 21v-9"/><path d="M12 12C12 8 9 5 4 5c0 4 3 7 8 7z"/><path d="M12 14c0-4 3-7 8-7 0 4-3 7-8 7z"/>',
+ wa:'<path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 9.5c.3 2.3 2.2 4.4 4.6 5l1.4-1.3 2 1-1 2c-3.8.3-8-3.6-8-7.6l2-1 1 2z" stroke-width="1.3"/>',
+ x:'<path d="M6 6l12 12M18 6 6 18"/>',
+ check:'<path d="m5 12 5 5 9-10"/>',
+ chev:'<path d="m9 6 6 6-6 6"/>',
+ left:'<path d="m15 6-6 6 6 6"/>',
+ ext:'<path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v6H4V6h6"/>',
+ img:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+ flask:'<path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/>',
+ share:'<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>',
+ drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ refresh:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>'
+};
+const I=(k,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICO[k]||''}</svg>`;
+
+/* ---------- token ---------- */
+function getToken(){
+ let t=(location.hash||'').replace(/^#\/?/,'').replace(/^t=/,'');
+ if(!t){const seg=decodeURIComponent(location.pathname.split('/').filter(Boolean).pop()||'');if(seg&&!/\.html?$/i.test(seg)&&seg!=='portal')t=seg}
+ if(!t){const q=new URLSearchParams(location.search);t=q.get('t')||q.get('p')||''}
+ t=t.trim();
+ if(t){try{localStorage.setItem('ridan-portal-t',t)}catch{}}
+ else{try{t=localStorage.getItem('ridan-portal-t')||''}catch{}}
+ return t;
+}
+const TOKEN=getToken();
+let D=null,URLS={},tab='inicio';
+const U=p=>p?(URLS[p]||(/^(https?:|data:)/.test(p)?p:'')):'';
+
+async function load(){
+ if(!TOKEN)throw{code:'sem'};
+ const r=await fetch(API+'?t='+encodeURIComponent(TOKEN),{cache:'no-store'});
+ if(r.status===404)throw{code:'invalido'};
+ if(!r.ok)throw{code:'falha'};
+ return r.json();
+}
+function erroTela(code){
+ const msg=code==='invalido'?['Este link não está mais ativo','Peça ao seu consultor da RIDAN Cafeicultura um link novo para acompanhar sua lavoura.']:
+  code==='sem'?['Link incompleto','Abra a página pelo link que o seu consultor enviou pelo WhatsApp.']:
+  ['Não foi possível abrir agora','Confira sua internet e tente de novo em instantes.'];
+ $('#app').innerHTML=`<div class="erro"><img class="l" src="logo-h.webp" alt="RIDAN Cafeicultura"><h1>${msg[0]}</h1><p>${msg[1]}</p>${code==='falha'?`<button class="btn gold" onclick="location.reload()">${I('refresh')}Tentar de novo</button>`:''}</div>`;
+ document.body.style.paddingBottom='0';
+}
+
+/* ---------- dados derivados ---------- */
+function derive(){
+ const v=D.visitas||[];const hoje=TODAY();
+ D.realizadas=v.filter(x=>x.status==='realizada').sort((a,b)=>b.data.localeCompare(a.data));
+ {const seen=new Set();D.agendadas=v.filter(x=>x.status==='agendada'&&x.data>=hoje).sort((a,b)=>(a.data+a.hora).localeCompare(b.data+b.hora)).filter(x=>{const k=x.data+'|'+x.hora;if(seen.has(k))return false;seen.add(k);return true})}
+ D.prox=D.agendadas[0]||null;
+ if(!D.prox){const ret=D.realizadas.find(x=>x.retorno&&x.retorno>=hoje);if(ret)D.proxRet=ret.retorno}
+ D.acoes=[];D.fotos=[];D.nobs=0;
+ for(const x of D.realizadas)for(const o of x.obs||[]){D.nobs++;if(o.acao)D.acoes.push({...o.acao,o,v:x});for(const f of o.fotos||[])if(U(f))D.fotos.push({f,o,v:x})}
+ D.acoesPend=D.acoes.filter(a=>a.st==='pend').sort((a,b)=>(a.prazo||'9').localeCompare(b.prazo||'9'));
+ D.acoesOk=D.acoes.filter(a=>a.st==='feito');
+ D.manRec=(D.manejos||[]).filter(m=>m.status==='recomendado');
+ D.nAnal=(D.solo||[]).length+(D.agua||[]).length+(D.foliar||[]).length;
+ D.cons=(D.equipe||[]).find(c=>c.id===D.produtor.consultorId)||(D.equipe||[])[0]||null;
+ D.consById=Object.fromEntries((D.equipe||[]).map(c=>[c.id,c]));
+}
+
+/* ---------- render ---------- */
+function render(){
+ const p=D.produtor;const nome=first(p.nome);
+ const h=new Date().getHours();const saud=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+ const loc=[p.municipio&&p.municipio.trim()+(p.uf?' / '+p.uf:''),p.propriedade].filter(Boolean);
+ const desde=p.desde?P(p.desde):null;
+ document.title=`${p.nome} · RIDAN Cafeicultura`;
+ $('#app').innerHTML=`
+ <header class="hero"><div class="wrap">
+  <div class="row"><img class="logo" src="logo-h.webp" alt="RIDAN Cafeicultura"><span class="sp"></span>
+   <button class="btn ghost" style="background:rgba(255,255,255,.1);color:#fff;padding:8px 12px" id="share" aria-label="Compartilhar">${I('share')}</button></div>
+  <div class="tag">Portal do Produtor</div>
+  <h1>${esc(saud)}, ${esc(nome)}!</h1>
+  <div class="loc">${p.propriedade?`<span>${I('home')}${esc(p.propriedade)}</span>`:''}${p.municipio?`<span>${I('pin')}${esc(p.municipio.trim())}${p.uf?' / '+esc(p.uf):''}</span>`:''}${p.especie?`<span>${I('leaf')}Café ${esc(p.especie)}</span>`:''}</div>
+  ${desde?`<div class="since"><img src="bird.webp" alt="">Acompanhado pela RIDAN desde ${MESL[desde.getMonth()]} de ${desde.getFullYear()}</div>`:''}
+ </div></header>
+ <main class="wrap lift">
+  <section class="page" data-p="inicio">${pgInicio()}</section>
+  <section class="page" data-p="visitas">${pgVisitas()}</section>
+  <section class="page" data-p="lavoura">${pgLavoura()}</section>
+  <section class="page" data-p="docs">${pgDocs()}</section>
+  <footer><img src="bird.webp" alt=""><div><b>RIDAN Cafeicultura</b> · Consultoria em cafeicultura</div>
+   <div class="upd" style="margin-top:6px"><i></i>Atualizado ${new Date(D.geradoEm).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</div>
+   <div style="margin-top:6px">Página pessoal e exclusiva de ${esc(p.nome)}. Não compartilhe este link.</div></footer>
+ </main>
+ <nav class="tabs"><div class="in">
+  ${[['inicio','home','Início'],['visitas','cal','Visitas'],['lavoura','sprout','Lavoura'],['docs','doc','Documentos']].map(([k,i,n])=>`<button data-tab="${k}">${I(i)}${n}</button>`).join('')}
+ </div></nav>`;
+ go(tab,true);
+ $('#share').onclick=compartilhar;
+}
+function go(t,silent){tab=t;$$('.page').forEach(x=>x.classList.toggle('on',x.dataset.p===t));$$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));if(!silent)window.scrollTo({top:0,behavior:'smooth'});}
+
+/* ---------- Início ---------- */
+function ring(pct){const r=40,c=2*Math.PI*r;return`<div class="ring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="${r}" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="48" cy="48" r="${r}" fill="none" stroke="url(#gg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-pct/100)}" style="transition:stroke-dashoffset 1.2s"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#c99a45"/><stop offset="1" stop-color="#e3bc72"/></linearGradient></defs></svg><div class="n">${Math.round(pct)}%<small>do plano</small></div></div>`}
+function waLink(c,txt){const t=String(c?.tel||'').replace(/\D/g,'');if(!t)return'';const n=t.length<=11?'55'+t:t;return`https://wa.me/${n}?text=${encodeURIComponent(txt)}`}
+function consCard(c){if(!c)return'';const ini=first(c.nome)[0]||'R';const f=U(c.foto);
+ const wa=waLink(c,`Olá, ${first(c.nome)}! Aqui é ${D.produtor.nome}. Vi minha página da RIDAN e queria conversar.`);
+ return`<div class="card"><div class="cons">${f?`<img class="ava" src="${esc(f)}" alt="">`:`<div class="ava">${esc(ini)}</div>`}
+  <div class="sp"><div class="xs mut b" style="letter-spacing:.08em;text-transform:uppercase">Seu consultor</div><div class="nm">${esc(c.nome)}</div><div class="sm mut">${esc([c.formacao,c.crea&&'CREA '+c.crea].filter(Boolean).join(' · '))}</div></div></div>
+  ${wa?`<div class="btns"><a class="btn wa" href="${esc(wa)}" target="_blank" rel="noopener">${I('wa')}Falar pelo WhatsApp</a></div>`:''}</div>`}
+function pgInicio(){
+ const tot=D.acoes.filter(a=>a.st!=='nao').length,ok=D.acoesOk.length;const pct=tot?100*ok/tot:0;
+ const prox=D.prox;let nx='';
+ if(prox){const n=dias(prox.data);const cs=(prox.consultores||[]).map(id=>D.consById[id]?.nome).filter(Boolean);
+  nx=`<div class="card next"><div class="k">Próxima visita</div><div class="d">${cap(DIAS[P(prox.data).getDay()])}, ${fdl(prox.data)}</div>
+  <div style="color:#cfc7b7">${esc(prox.tipo)}${prox.hora?' · às '+esc(prox.hora):''}${cs.length?' · com '+esc(cs.join(' e ')):''}</div>
+  <span class="c">${n===0?'É hoje!':n===1?'Amanhã':'Faltam '+n+' dias'}</span>
+  <div class="btns"><button class="btn ghost" id="ics">${I('cal')}Salvar na minha agenda</button></div></div>`}
+ else if(D.proxRet){nx=`<div class="card next"><div class="k">Próximo retorno previsto</div><div class="d">${cap(MESL[P(D.proxRet).getMonth()])} de ${P(D.proxRet).getFullYear()}</div><div style="color:#cfc7b7">Seu consultor vai combinar a data certinha com você.</div></div>`}
+ const ult=D.realizadas[0];
+ const fotosUlt=ult?(ult.obs||[]).flatMap(o=>o.fotos||[]).filter(U):[];
+ return`<div class="stack">
+ <div class="card"><div class="prog">${tot?ring(pct):`<div class="ring"><div class="n" style="font-size:30px">🌱</div></div>`}
+  <div><h3 style="font-size:17px">${tot?(pct>=100?'Parabéns! Plano de ação em dia.':pct>=50?'Ótimo ritmo! Sua lavoura está evoluindo.':'Vamos juntos! Cada passo conta.'):'Sua jornada começou'}</h3>
+  <div class="sm mut" style="margin-top:4px">${tot?`${ok} de ${tot} ações do plano já concluídas.`:'Aqui você acompanha tudo o que fazemos pela sua lavoura.'}</div></div></div>
+  <div class="stats" style="margin-top:16px">
+   <div class="stat"><b>${D.realizadas.length}</b><span>visita${D.realizadas.length===1?'':'s'} técnica${D.realizadas.length===1?'':'s'}</span></div>
+   <div class="stat"><b>${D.nobs}</b><span>observaç${D.nobs===1?'ão':'ões'} de campo</span></div>
+   <div class="stat"><b>${D.fotos.length}</b><span>foto${D.fotos.length===1?'':'s'} da lavoura</span></div>
+   <div class="stat"><b>${D.nAnal}</b><span>análise${D.nAnal===1?'':'s'}</span></div></div></div>
+ ${nx}
+ ${D.acoesPend.length?`<div class="sec"><div class="sec-h"><h2>✅ O que fazer agora</h2></div><div class="card">${D.acoesPend.map(acaoRow).join('')}</div></div>`:''}
+ ${D.manRec.length?`<div class="sec"><div class="sec-h"><h2>🧪 Recomendações a aplicar</h2></div><div class="card">${D.manRec.map(manRow).join('')}</div></div>`:''}
+ ${ult?`<div class="sec"><div class="sec-h"><h2>Última visita</h2><span class="sp"></span><button data-tab="visitas">Ver todas</button></div>
+  <div class="card"><button class="vcard" data-vis="${esc(ult.id)}"><div class="row"><div class="dt">${fdl(ult.data)}</div><span class="sp"></span>${I('chev')}</div>
+  <div class="sm mut">${esc(ult.tipo)}${(ult.obs||[]).length?' · '+ult.obs.length+' observaç'+(ult.obs.length===1?'ão':'ões'):''}</div>
+  ${ult.conclusao||ult.relatorio?`<p>${esc(ult.conclusao||ult.relatorio)}</p>`:''}
+  ${fotosUlt.length?`<div class="thumbs">${fotosUlt.slice(0,4).map(f=>`<img src="${esc(U(f))}" alt="" loading="lazy">`).join('')}${fotosUlt.length>4?`<div class="more">+${fotosUlt.length-4}</div>`:''}</div>`:''}</button></div></div>`:''}
+ <div class="sec"><div class="sec-h"><h2>Sua equipe RIDAN</h2></div><div class="stack">${(D.equipe||[]).length?D.equipe.map(consCard).join(''):consCard(D.cons)}</div></div>
+ ${jornada()}
+ </div>`}
+function acaoRow(a){const n=a.prazo?dias(a.prazo):null;const st=a.st;
+ const badge=st==='feito'?'<span class="pill p-ok">Concluída</span>':st==='nao'?'<span class="pill p-mut">Não se aplica</span>':n==null?'':n<0?`<span class="pill p-bad">Prazo era ${fd(a.prazo)}</span>`:n<=7?`<span class="pill p-warn">Até ${fd(a.prazo)}</span>`:`<span class="pill p-gold">Até ${fd(a.prazo)}</span>`;
+ const tm=TEMAS[a.o.tema]||TEMAS.geral;
+ return`<div class="acao${st==='feito'?' done':''}"><div class="chk ${st==='feito'?'ok':st==='nao'?'no':''}">${st==='feito'?I('check'):''}</div><div class="sp"><div class="t">${esc(a.t)}</div>
+ <div class="meta">${badge}<span class="tema xs"><i style="background:${tm.c}"></i>${esc(tm.n)}</span>${a.o.talhao?`<span class="xs mut">· ${esc(a.o.talhao)}</span>`:''}</div>${a.res?`<div class="xs mut" style="margin-top:4px">${esc(a.res)}</div>`:''}</div></div>`}
+function manRow(m){const it=(m.itens||[]).map(i=>[i.produto,i.dose&&i.dose+' '+(i.unid||'')].filter(Boolean).join(' · ')).filter(Boolean);
+ return`<div class="acao"><div class="chk"></div><div class="sp"><div class="t">${esc(m.operacao||m.titulo||'Manejo')}</div>${it.length?`<div class="sm" style="margin-top:2px">${it.map(esc).join('<br>')}</div>`:''}<div class="meta"><span class="pill p-gold">Recomendado em ${fd(m.data)}</span>${m.talhao?`<span class="xs mut">${esc(m.talhao)}</span>`:''}</div>${m.obs?`<div class="xs mut" style="margin-top:4px">${esc(m.obs)}</div>`:''}</div></div>`}
+function jornada(){
+ const ev=[];const p=D.produtor;
+ if(p.desde)ev.push({d:p.desde,e:'🤝',t:'Início do acompanhamento com a RIDAN'});
+ for(const v of D.realizadas)ev.push({d:v.data,e:'👣',t:`${v.tipo}${(v.obs||[]).length?' · '+v.obs.length+' observações':''}`});
+ for(const a of D.solo||[])ev.push({d:a.data,e:'🧪',t:`Análise de solo${a.talhao?' · '+a.talhao:''}`});
+ for(const a of D.agua||[])ev.push({d:a.data,e:'💧',t:a.tipo==='pot'?'Análise de potabilidade da água':'Análise de água para irrigação'});
+ for(const a of D.foliar||[])ev.push({d:a.data,e:'🍃',t:`Análise foliar${a.talhao?' · '+a.talhao:''}`});
+ for(const a of D.acoesOk)ev.push({d:(a.o.em||'').slice(0,10)||a.v.data,e:'🏅',t:'Ação concluída: '+a.t});
+ if(ev.length<2)return'';
+ ev.sort((a,b)=>String(b.d).localeCompare(String(a.d)));
+ return`<div class="sec"><div class="sec-h"><h2>Sua jornada</h2></div><div class="card">${ev.slice(0,12).map(x=>`<div class="jr"><div class="ic">${x.e}</div><div><div class="b sm">${esc(x.t)}</div><div class="xs mut">${fdl(x.d)}</div></div></div>`).join('')}</div></div>`}
+
+/* ---------- Visitas ---------- */
+const ptitle=(t,d)=>`<div class="card ptitle"><h2>${t}</h2><p>${d}</p></div>`;
+function pgVisitas(){
+ const fut=D.agendadas,rea=D.realizadas;const tt=ptitle('📅 Suas visitas','Tudo o que foi visto e combinado na sua lavoura, visita por visita.');
+ if(!fut.length&&!rea.length)return tt+`<div class="card empty" style="margin-top:14px"><img src="bird.webp" alt="">Ainda não há visitas registradas.</div>`;
+ return`<div class="stack">${tt}
+ ${fut.length?`<div class="sec"><div class="sec-h"><h2>Agendadas</h2></div><div class="tl">${fut.map(v=>`<div class="tl-i fut"><div class="card"><div class="dt sora b">${cap(DIAS[P(v.data).getDay()])}, ${fdl(v.data)}</div><div class="sm mut">${esc(v.tipo)}${v.hora?' · às '+esc(v.hora):''}</div></div></div>`).join('')}</div></div>`:''}
+ ${rea.length?`<div class="sec"><div class="sec-h"><h2>Histórico de visitas</h2><span class="sp"></span><span class="xs mut">${rea.length} realizada${rea.length===1?'':'s'}</span></div><div class="tl">${rea.map(visitaCard).join('')}</div></div>`:''}
+ ${D.fotos.length?`<div class="sec"><div class="sec-h"><h2>📸 Fotos da sua lavoura</h2></div><div class="card"><div class="gal">${D.fotos.map((x,i)=>`<img src="${esc(U(x.f))}" alt="" loading="lazy" data-lb="all" data-i="${i}">`).join('')}</div></div></div>`:''}
+ </div>`}
+function visitaCard(v){const fotos=(v.obs||[]).flatMap(o=>o.fotos||[]).filter(U);const temas=[...new Set((v.obs||[]).map(o=>o.tema))];
+ return`<div class="tl-i"><div class="card"><button class="vcard" data-vis="${esc(v.id)}"><div class="row"><div class="dt">${fdl(v.data)}</div><span class="sp"></span>${I('chev')}</div>
+ <div class="sm mut">${esc(v.tipo)}${(v.consultores||[]).length?' · '+esc(v.consultores.map(id=>first(D.consById[id]?.nome)).filter(Boolean).join(' e ')):''}</div>
+ ${temas.length?`<div class="meta">${temas.map(t=>{const m=TEMAS[t]||TEMAS.geral;return`<span class="pill p-mut"><span class="tema xs"><i style="background:${m.c}"></i>${esc(m.n)}</span></span>`}).join('')}</div>`:''}
+ ${v.conclusao||v.relatorio?`<p>${esc(v.conclusao||v.relatorio)}</p>`:''}
+ ${fotos.length?`<div class="thumbs">${fotos.slice(0,4).map(f=>`<img src="${esc(U(f))}" alt="" loading="lazy">`).join('')}${fotos.length>4?`<div class="more">+${fotos.length-4}</div>`:''}</div>`:''}
+ </button></div></div>`}
+function abrirVisita(id){const v=(D.visitas||[]).find(x=>x.id===id);if(!v)return;
+ const rel=(D.documentos||[]).find(a=>a.id===v.relAnexoId)||(D.documentos||[]).find(a=>a.visitaId===v.id&&/relat/i.test(a.categoria));
+ const fotos=[];const obsH=(v.obs||[]).map(o=>{const m=TEMAS[o.tema]||TEMAS.geral;const fs=(o.fotos||[]).filter(U);
+  return`<div class="obs"><div class="row" style="flex-wrap:wrap;gap:6px 10px"><span class="tema"><i style="background:${m.c}"></i>${m.e} ${esc(m.n)}</span>${o.sev&&SEV[o.sev]?`<span class="pill ${SEV[o.sev][1]}">Intensidade ${SEV[o.sev][0].toLowerCase()}</span>`:''}${o.talhao?`<span class="xs mut">${I('pin','i')} ${esc(o.talhao)}</span>`:''}</div>
+  ${o.texto?`<p>${esc(o.texto)}</p>`:''}
+  ${fs.length?`<div class="gal">${fs.map(f=>{fotos.push({f,o,v});return`<img src="${esc(U(f))}" alt="" loading="lazy" data-lb="v" data-i="${fotos.length-1}">`}).join('')}</div>`:''}
+  ${o.acao?`<div class="reco ${o.acao.st==='feito'?'':'w'}"><h4>${o.acao.st==='feito'?'✅ Ação concluída':'👉 Ação combinada'}</h4><div>${esc(o.acao.t)}${o.acao.prazo?` <span class="xs mut">· prazo ${fd(o.acao.prazo)}</span>`:''}</div>${o.acao.res?`<div class="xs mut" style="margin-top:4px">${esc(o.acao.res)}</div>`:''}</div>`:''}</div>`}).join('');
+ sheet(`${cap(v.tipo)} · ${fd(v.data)}`,`<div class="stack">
+  ${v.conclusao||v.relatorio?`<div><div class="xs mut b" style="margin-bottom:6px;letter-spacing:.06em;text-transform:uppercase">Resumo do consultor</div><p class="quote">${esc(v.conclusao||v.relatorio)}</p></div>`:''}
+  ${obsH?`<div class="card">${obsH}</div>`:''}
+  ${v.retorno&&v.retorno>=TODAY()?`<div class="card row">${I('cal')}<div>Retorno previsto para <b>${MESL[P(v.retorno).getMonth()]} de ${P(v.retorno).getFullYear()}</b></div></div>`:''}
+  ${rel&&U(rel.arquivo)?`<a class="btn dark" style="width:100%" href="${esc(U(rel.arquivo))}" target="_blank" rel="noopener">${I('doc')}Abrir o relatório completo (PDF)</a>`:''}
+ </div>`,{fotos});
+}
+
+/* ---------- Lavoura ---------- */
+const Q52={MO:[0.7,2,4,7],Ca:[0.4,1.2,2.4,4],Mg:[0.15,0.45,0.9,1.5],Al:[0.2,0.5,1,2],HAl:[1,2.5,5,9],T:[1.6,4.3,8.6,15],m:[15,30,50,75],V:[20,40,60,80]};
+const CL5=['Muito baixo','Baixo','Médio','Bom','Muito bom'],CLA=['Muito baixo','Baixo','Médio','Alto','Muito alto'];
+const CORUP=['#c0392b','#e08a3c','#d8b13a','#3c8d5a','#2d7a8f'],CORDN=['#3c8d5a','#7fae5a','#d8b13a','#e08a3c','#c0392b'],CORMID=['#c0392b','#e08a3c','#3c8d5a','#e08a3c','#c0392b'];
+function soloCalc(a){const g=k=>num((a.valores||{})[k]);
+ const Ca=g('Ca'),Mg=g('Mg'),Kmg=g('K'),Na=g('Na'),Al=g('Al'),HAl=g('HAl');const Kc=Kmg!=null?Kmg/391:null,Nac=Na!=null?Na/230:0;
+ const SB=[Ca,Mg,Kc].every(x=>x!=null)?Ca+Mg+Kc+Nac:null;const T=SB!=null&&HAl!=null?SB+HAl:null;const t=SB!=null&&Al!=null?SB+Al:null;
+ const MO=g('MO')!=null?g('MO'):(g('CO')!=null?g('CO')*1.724:null);
+ return{pH:g('pH'),P:g('P'),K:Kmg,Ca,Mg,Al,HAl,MO,SB,T,V:SB!=null&&T?100*SB/T:null,m:t?100*(Al||0)/t:null}}
+const IND=[
+ {k:'pH',n:'pH (acidez do solo)',u:'',lims:[4.4,5.4,6.0,7.0],lab:['Muito ácido','Ácido','Bom','Alto','Muito alto'],cor:CORMID,ex:'O café se dá melhor com pH entre 5,5 e 6,5.'},
+ {k:'V',n:'Saturação por bases (V%)',u:'%',lims:Q52.V,lab:CL5,cor:CORUP,ex:'Mostra a fertilidade do solo. A meta para o café é 60%.'},
+ {k:'K',n:'Potássio (K)',u:'mg/dm³',lims:[60,120,200],lab:['Baixo','Médio','Bom','Muito bom'],cor:[CORUP[0],CORUP[2],CORUP[3],CORUP[4]],ex:'Essencial para o enchimento e a qualidade dos grãos.'},
+ {k:'Ca',n:'Cálcio (Ca)',u:'cmolc/dm³',lims:Q52.Ca,lab:CL5,cor:CORUP,ex:'Fortalece raízes e folhas novas.'},
+ {k:'Mg',n:'Magnésio (Mg)',u:'cmolc/dm³',lims:Q52.Mg,lab:CL5,cor:CORUP,ex:'Faz parte da clorofila; a falta amarela as folhas.'},
+ {k:'MO',n:'Matéria orgânica',u:'dag/kg',lims:Q52.MO,lab:CL5,cor:CORUP,ex:'Retém água e nutrientes e dá vida ao solo.'},
+ {k:'m',n:'Saturação por alumínio (m%)',u:'%',lims:Q52.m,lab:CLA,cor:CORDN,ex:'Alumínio alto prejudica as raízes. O café tolera até 25%.'},
+ {k:'P',n:'Fósforo (P)',u:'mg/dm³',lims:null,ex:'Importante para raízes e florada. A classe depende da argila do solo; seu consultor já considerou isso na recomendação.'}
+];
+const clsOf=(v,l)=>{let i=0;while(i<l.length&&v>=l[i])i++;return i};
+function barra(ind,val){if(val==null)return'';
+ if(!ind.lims)return`<div class="bar"><div class="top"><span>${esc(ind.n)}</span><b>${fmt(val,2)} <span class="xs mut">${ind.u}</span></b></div><div class="hint">${esc(ind.ex)}</div></div>`;
+ const n=ind.lims.length+1,i=clsOf(val,ind.lims);const lo=ind.lims[0]-(ind.lims[1]-ind.lims[0]),hi=ind.lims[ind.lims.length-1]+(ind.lims[ind.lims.length-1]-ind.lims[ind.lims.length-2]);
+ let pos;{const edges=[lo,...ind.lims,hi];const a=edges[i],b=edges[i+1];pos=(i+Math.max(0,Math.min(1,(val-a)/(b-a))))/n*100}
+ return`<div class="bar"><div class="top"><span>${esc(ind.n)}</span><b>${fmt(val,ind.k==='K'?0:2)}${ind.u?` <span class="xs mut">${ind.u}</span>`:''}</b></div>
+ <div class="barwrap"><div class="track">${ind.cor.map(c=>`<i style="background:${c}"></i>`).join('')}</div><div class="dot" style="left:${pos}%;top:50%;position:absolute;border-color:${ind.cor[i]}"></div></div>
+ <div class="row" style="justify-content:space-between"><span class="pill" style="background:${ind.cor[i]}22;color:${ind.cor[i]}">${esc(ind.lab[i])}</span><span class="hint" style="text-align:right;flex:1">${esc(ind.ex)}</span></div></div>`}
+function evolucao(lista){if(lista.length<2)return'';const pts=lista.slice().sort((a,b)=>a.data.localeCompare(b.data));
+ const ks=['V','pH','K','MO'].filter(k=>pts.filter(a=>soloCalc(a)[k]!=null).length>=2);if(!ks.length)return'';
+ return`<div class="card"><h3>📈 Evolução do solo${lista[0].talhao?' · '+esc(lista[0].talhao):''}</h3><div class="seg" style="margin-top:10px" data-evo>${ks.map((k,i)=>`<button class="${i?'':'on'}" data-k="${k}">${esc(IND.find(x=>x.k===k).n.split(' (')[0])}</button>`).join('')}</div>
+ ${ks.map((k,i)=>`<div data-evok="${k}" ${i?'hidden':''}>${spark(pts.map(a=>({d:a.data,v:soloCalc(a)[k]})).filter(x=>x.v!=null),IND.find(x=>x.k===k))}</div>`).join('')}</div>`}
+function spark(pts,ind){const W=320,H=140,pl=26,pr=26,pt=20,pb=26;const vs=pts.map(p=>p.v);let mn=Math.min(...vs),mx=Math.max(...vs);
+ if(ind.k==='V'){mn=Math.min(mn,40);mx=Math.max(mx,70)}const pad=(mx-mn)*.15||1;mn-=pad;mx+=pad;
+ const X=i=>pl+(pts.length===1?0:i*(W-pl-pr)/(pts.length-1)),Y=v=>pt+(1-(v-mn)/(mx-mn))*(H-pt-pb);
+ const path=pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join('');
+ const meta=ind.k==='V'?`<line x1="${pl}" x2="${W-pr}" y1="${Y(60)}" y2="${Y(60)}" stroke="#3c8d5a" stroke-dasharray="4 4" stroke-width="1.4"/><text x="${pl}" y="${Y(60)-5}" text-anchor="start" font-size="10" fill="#3c8d5a">meta 60%</text>`:'';
+ return`<svg class="chart" viewBox="0 0 ${W} ${H}" font-family="Figtree"><path d="${path} L${X(pts.length-1)},${H-pb} L${X(0)},${H-pb}Z" fill="#e3bc72" opacity=".16"/>${meta}<path d="${path}" fill="none" stroke="#c99a45" stroke-width="2.6" stroke-linejoin="round"/>
+ ${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p.v)}" r="4.5" fill="var(--card)" stroke="#c99a45" stroke-width="2.4"/><text x="${X(i)}" y="${Y(p.v)-10}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${fmt(p.v,1)}</text><text x="${X(i)}" y="${H-8}" text-anchor="middle" font-size="10" fill="#8a8273">${fds(p.d)}/${String(p.d).slice(2,4)}</text>`).join('')}</svg>`}
+const FOL={N:[2.9,3.2,'dag/kg','Nitrogênio'],P:[.12,.16,'dag/kg','Fósforo'],K:[1.8,2.2,'dag/kg','Potássio'],Ca:[1.0,1.3,'dag/kg','Cálcio'],Mg:[.31,.45,'dag/kg','Magnésio'],S:[.15,.20,'dag/kg','Enxofre'],B:[40,80,'mg/kg','Boro'],Cu:[8,16,'mg/kg','Cobre'],Fe:[70,180,'mg/kg','Ferro'],Mn:[50,200,'mg/kg','Manganês'],Zn:[10,20,'mg/kg','Zinco']};
+const AGUA={pH:'pH',CE:'Condutividade elétrica',RAS:'RAS',Na:'Sódio',Ca:'Cálcio',Mg:'Magnésio',K:'Potássio',Cl:'Cloreto',HCO3:'Bicarbonato',CO3:'Carbonato',Turb:'Turbidez',Cor:'Cor',NO3:'Nitrato',NO2:'Nitrito',NH3:'Amônia',Fe:'Ferro',Dur:'Dureza',STD:'Sólidos dissolvidos'};
+function pgLavoura(){const p=D.produtor;
+ const kv=[['Área de café',p.areaCafe&&p.areaCafe+' ha'],['Área total',p.areaTotal&&p.areaTotal+' ha'],['Plantas',p.plantas&&Number(String(p.plantas).replace(/\D/g,'')).toLocaleString('pt-BR')],['Altitude',p.altitude&&p.altitude+' m'],['Espécie',p.especie&&'Café '+p.especie],['Variedades',p.variedades],['Sistema',p.sistema],['Atendimento',MODS[p.modalidade]||'']].filter(x=>x[1]);
+ const tal=p.talhoes||[];
+ const grupos={};for(const a of D.solo||[]){const k=(a.talhao||'').trim().toLowerCase();(grupos[k]=grupos[k]||[]).push(a)}
+ const soloH=(D.solo||[]).length?`<div class="sec"><div class="sec-h"><h2>🧪 Análises de solo</h2></div><div class="stack">
+  ${Object.values(grupos).map(evolucao).join('')}
+  ${(D.solo||[]).map((a,i)=>soloCard(a,i)).join('')}</div></div>`:'';
+ const folH=(D.foliar||[]).length?`<div class="sec"><div class="sec-h"><h2>🍃 Análises foliares</h2></div><div class="stack">${D.foliar.map(foliarCard).join('')}</div></div>`:'';
+ const aguaH=(D.agua||[]).length?`<div class="sec"><div class="sec-h"><h2>💧 Análises de água</h2></div><div class="stack">${D.agua.map(aguaCard).join('')}</div></div>`:'';
+ return`<div class="stack">
+ <div class="card"><h2 style="margin-bottom:4px;font-size:20px">🌳 Sua lavoura</h2><p class="mut sm" style="margin:0 0 14px">Os dados da propriedade e a evolução do seu solo.</p>${kv.length?`<div class="kv">${kv.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>`:'<div class="mut sm">Os dados da propriedade serão completados pelo seu consultor.</div>'}</div>
+ ${tal.length?`<div class="sec"><div class="sec-h"><h2>Talhões</h2><span class="sp"></span><span class="xs mut">${tal.length}</span></div><div class="tal">${tal.map(t=>`<div class="card"><div class="row"><h3>${esc(t.nome)}</h3><span class="sp"></span>${t.irrigado==='nao'?'<span class="pill p-mut">Sequeiro</span>':'<span class="pill p-ok">💧 Irrigado</span>'}</div>
+  <div class="sm mut" style="margin-top:6px">${esc([t.variedade,t.especie].filter(Boolean).join(' · '))}</div>
+  <div class="meta">${[t.area&&t.area+' ha',t.plantas&&Number(String(t.plantas).replace(/\D/g,'')).toLocaleString('pt-BR')+' plantas',t.plantio&&'plantio '+t.plantio,t.espLinha&&t.espPlanta&&t.espLinha+' × '+t.espPlanta+' m',t.prodEsp&&'meta '+t.prodEsp+' sc/ha'].filter(Boolean).map(x=>`<span class="pill p-gold">${esc(x)}</span>`).join('')}</div></div>`).join('')}</div></div>`:''}
+ ${soloH}${folH}${aguaH}
+ ${!soloH&&!folH&&!aguaH?`<div class="card empty"><img src="bird.webp" alt="">As análises de solo, folha e água aparecem aqui assim que forem feitas.</div>`:''}
+ </div>`}
+function soloCard(a,i){const c=soloCalc(a);const lau=(D.documentos||[]).filter(d=>d.data===a.data&&/an[aá]lise|laudo|recomenda/i.test(d.categoria+' '+d.titulo));
+ const un=a.unid==='kgha'?'kg/ha':'g/planta';
+ return`<div class="card"><div class="row"><div><h3>${fdl(a.data)}</h3><div class="xs mut">${esc([a.talhao,a.laboratorio&&'Lab. '+a.laboratorio.trim(),a.amostra&&'amostra '+a.amostra].filter(Boolean).join(' · '))}</div></div></div>
+ ${IND.map(ind=>barra(ind,c[ind.k])).join('')}
+ ${a.calagem?`<div class="reco ${a.calagem.precisa?'w':''}"><h4>${a.calagem.precisa?'⚠️ Precisa de calagem':'✅ Calagem: não precisa agora'}</h4><div class="sm">${esc(a.calagem.texto||'')}</div></div>`:''}
+ ${a.gessagem&&a.gessagem.precisa?`<div class="reco w"><h4>Gessagem recomendada</h4><div class="sm">${a.gessagem.gpl?fmt(a.gessagem.gpl,0)+' g por planta':''}${a.gessagem.qg?' · '+fmt(a.gessagem.qg,2)+' t/ha':''}</div></div>`:''}
+ ${(a.produtos||[]).length?`<div class="reco"><h4>🌱 Adubação recomendada</h4>${a.produtos.map(x=>`<div class="sm">• <b>${esc(x.n)}</b>${x.gpl?' · '+fmt(x.gpl,0)+' '+un:''}${x.quando?' · '+esc(x.quando):''}</div>`).join('')}</div>`:''}
+ ${a.obs?`<div style="margin-top:12px"><div class="xs mut b" style="margin-bottom:6px">INSTRUÇÕES DO CONSULTOR</div><p class="quote">${esc(a.obs)}</p></div>`:''}
+ ${lau.length?`<div class="btns">${lau.map(d=>U(d.arquivo)?`<a class="btn ghost" href="${esc(U(d.arquivo))}" target="_blank" rel="noopener">${I('doc')}${esc(d.categoria)}</a>`:'').join('')}</div>`:''}
+ </div>`}
+function foliarCard(a){const vals=Object.entries(a.valores||{}).map(([k,v])=>[k,num(v)]).filter(([k,v])=>v!=null&&FOL[k]);
+ return`<div class="card"><h3>${fdl(a.data)}</h3><div class="xs mut">${esc([a.talhao,a.laboratorio].filter(Boolean).join(' · '))}</div>
+ ${vals.map(([k,v])=>{const[lo,hi,u,n]=FOL[k];const i=v<lo?0:v>hi?2:1;const cor=['#e08a3c','#3c8d5a','#2d7a8f'][i];const pos=Math.max(3,Math.min(97,(v-lo*.5)/(hi*1.5-lo*.5)*100));const a0=(lo-lo*.5)/(hi*1.5-lo*.5)*100,a1=(hi-lo*.5)/(hi*1.5-lo*.5)*100;
+  return`<div class="bar"><div class="top"><span>${n} (${k})</span><b>${fmt(v,2)} <span class="xs mut">${u}</span></b></div><div class="barwrap"><div class="track" style="background:linear-gradient(90deg,#e08a3c44 ${a0}%,#3c8d5a55 ${a0}% ${a1}%,#2d7a8f44 ${a1}%)"></div><div class="dot" style="left:${pos}%;position:absolute;top:50%;border-color:${cor}"></div></div><span class="pill" style="background:${cor}22;color:${cor}">${['Abaixo da faixa','Adequado','Acima da faixa'][i]}</span> <span class="hint">faixa ideal ${fmt(lo,2)}–${fmt(hi,2)}</span></div>`}).join('')}
+ ${a.obs?`<p class="quote" style="margin-top:12px">${esc(a.obs)}</p>`:''}</div>`}
+function aguaCard(a){const vals=Object.entries(a.valores||{}).filter(([k,v])=>String(v).trim()!=='');
+ return`<div class="card"><h3>${a.tipo==='pot'?'Potabilidade da água':'Água para irrigação'} · ${fd(a.data)}</h3><div class="xs mut">${esc([a.fonte,a.local,a.laboratorio&&'Lab. '+a.laboratorio.trim()].filter(Boolean).join(' · '))}</div>
+ ${vals.length?`<div class="kv" style="margin-top:12px">${vals.map(([k,v])=>`<div><span>${esc(AGUA[k]||k)}</span><b>${esc(v)}</b></div>`).join('')}</div>`:''}
+ ${a.obs?`<p class="quote" style="margin-top:12px">${esc(a.obs)}</p>`:''}
+ ${(()=>{const d=(D.documentos||[]).find(x=>x.data===a.data&&/[aá]gua|potab/i.test(x.categoria+' '+x.titulo));return d&&U(d.arquivo)?`<div class="btns"><a class="btn ghost" href="${esc(U(d.arquivo))}" target="_blank" rel="noopener">${I('doc')}Ver o laudo e a interpretação</a></div>`:''})()}</div>`}
+
+/* ---------- Documentos ---------- */
+let docCat='';
+function pgDocs(){const ds=(D.documentos||[]).filter(d=>U(d.arquivo));
+ const tt=ptitle('📂 Seus documentos','Relatórios, recomendações e laudos, sempre à mão.');
+ if(!ds.length)return tt+`<div class="card empty" style="margin-top:14px"><img src="bird.webp" alt="">Relatórios, recomendações e laudos aparecem aqui assim que forem gerados.</div>`;
+ const cats=[...new Set(ds.map(d=>d.categoria))];
+ return`${tt}<div style="height:14px"></div>
+ ${cats.length>1?`<div class="seg" data-dcat><button class="on" data-c="">Todos</button>${cats.map(c=>`<button data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''}
+ <div class="card" id="doclist">${docList(ds)}</div>`}
+function docList(ds){return ds.filter(d=>!docCat||d.categoria===docCat).map(d=>{const im=/^image\//.test(d.mime);const u=U(d.arquivo);
+ return`<a class="doc" href="${esc(u)}" target="_blank" rel="noopener"><div class="ic">${im?`<img src="${esc(u)}" alt="" loading="lazy">`:I(/pdf/.test(d.mime)?'doc':'doc')}</div><div class="sp"><div class="t">${esc(limpaTitulo(d))}</div><div class="xs mut">${esc(d.categoria)} · ${fd(d.data)}${d.tamanho?' · '+tam(d.tamanho):''}</div></div><span class="go">${I('ext')}</span></a>`}).join('')||'<div class="empty">Nada nesta categoria.</div>'}
+const limpaTitulo=d=>String(d.titulo||d.nome||'Documento').replace(/\s*·\s*·\s*/g,' · ').replace(/^\s*·\s*|\s*·\s*$/g,'');
+const tam=b=>b>1e6?fmt(b/1e6,1)+' MB':Math.max(1,Math.round(b/1e3))+' KB';
+
+/* ---------- folha (sheet) e fotos ---------- */
+let SHEETFOTOS=[];
+function sheet(title,html,{fotos}={}){SHEETFOTOS=fotos||[];const el=document.createElement('div');el.className='sheet';
+ el.innerHTML=`<div class="box" role="dialog" aria-modal="true"><div class="hd"><h2>${esc(title)}</h2><button class="x" aria-label="Fechar">${I('x')}</button></div><div class="bd">${html}</div></div>`;
+ document.body.appendChild(el);document.body.style.overflow='hidden';
+ const close=()=>{el.remove();document.body.style.overflow=''};
+ el.addEventListener('click',e=>{if(e.target===el||e.target.closest('.x'))close()});
+ history.pushState({sheet:1},'');const onPop=()=>{close();removeEventListener('popstate',onPop)};addEventListener('popstate',onPop);
+}
+function lightbox(list,i){if(!list.length)return;const el=document.createElement('div');el.className='lb';
+ const show=()=>{const x=list[i];const m=TEMAS[x.o?.tema]||TEMAS.geral;el.innerHTML=`<img src="${esc(U(x.f))}" alt=""><button class="x" aria-label="Fechar">${I('x')}</button>${list.length>1?`<button class="pv">${I('left')}</button><button class="nx">${I('chev')}</button>`:''}<div class="cap"><b>${esc(m.n)}</b>${x.o?.talhao?' · '+esc(x.o.talhao):''} · ${fd(x.v?.data)}${x.o?.texto?`<div style="margin-top:4px;opacity:.85">${esc(String(x.o.texto).slice(0,220))}</div>`:''}<div class="xs" style="opacity:.6;margin-top:4px">${i+1} de ${list.length}</div></div>`};
+ show();document.body.appendChild(el);
+ el.addEventListener('click',e=>{if(e.target.closest('.x'))el.remove();else if(e.target.closest('.pv')){i=(i-1+list.length)%list.length;show()}else if(e.target.closest('.nx')){i=(i+1)%list.length;show()}});
+ let sx=null;el.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});el.addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50){i=(i+(dx<0?1:-1)+list.length)%list.length;show()}sx=null});
+}
+
+/* ---------- agenda e compartilhar ---------- */
+function ics(){const v=D.prox;if(!v)return;const d=v.data.replace(/-/g,'');const[h,m]=(v.hora||'08:00').split(':');const hh=String(h).padStart(2,'0'),mm=String(m||'00').padStart(2,'0');const end=String(Math.min(23,+hh+2)).padStart(2,'0');
+ const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//RIDAN Cafeicultura//Portal//PT','BEGIN:VEVENT',`UID:${v.id}@ridancafeicultura`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').slice(0,15)}Z`,`DTSTART:${d}T${hh}${mm}00`,`DTEND:${d}T${end}${mm}00`,`SUMMARY:${v.tipo} RIDAN Cafeicultura`,`DESCRIPTION:Visita do seu consultor da RIDAN Cafeicultura.`,'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Visita da RIDAN amanhã','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download='visita-ridan.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+async function compartilhar(){const url=location.href;try{if(navigator.share){await navigator.share({title:'Minha lavoura · RIDAN Cafeicultura',url});return}}catch{return}
+ try{await navigator.clipboard.writeText(url);toast('Link copiado')}catch{prompt('Copie o link:',url)}}
+function toast(m){const t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0b0b0b;color:#e3bc72;padding:10px 18px;border-radius:99px;font-weight:700;z-index:80;box-shadow:0 6px 20px rgba(0,0,0,.3)';document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{
+ const tb=e.target.closest('[data-tab]');if(tb){go(tb.dataset.tab);return}
+ const vs=e.target.closest('[data-vis]');if(vs){abrirVisita(vs.dataset.vis);return}
+ const lb=e.target.closest('[data-lb]');if(lb){lightbox(lb.dataset.lb==='all'?D.fotos:SHEETFOTOS,+lb.dataset.i);return}
+ if(e.target.closest('#ics')){ics();return}
+ const ev=e.target.closest('[data-evo] button');if(ev){const card=ev.closest('.card');$$('[data-evo] button',card).forEach(b=>b.classList.toggle('on',b===ev));$$('[data-evok]',card).forEach(x=>x.hidden=x.dataset.evok!==ev.dataset.k);return}
+ const dc=e.target.closest('[data-dcat] button');if(dc){docCat=dc.dataset.c;$$('[data-dcat] button').forEach(b=>b.classList.toggle('on',b===dc));$('#doclist').innerHTML=docList((D.documentos||[]).filter(d=>U(d.arquivo)));return}
+});
+
+/* ---------- início e atualização automática ---------- */
+let ultimo=0;
+async function boot(silent){
+ try{const d=await load();D=d;URLS=d.urls||{};derive();const y=scrollY;render();if(silent)scrollTo(0,y);ultimo=Date.now();
+  try{localStorage.setItem('ridan-portal-cache',JSON.stringify({t:TOKEN,d}))}catch{}}
+ catch(err){if(silent)return;
+  let c=null;try{c=JSON.parse(localStorage.getItem('ridan-portal-cache')||'null')}catch{}
+  if(err&&err.code==='falha'&&c&&c.t===TOKEN){D=c.d;URLS={};derive();render();toast('Sem internet: mostrando a última versão')}
+  else{try{if(err&&err.code==='invalido'){localStorage.removeItem('ridan-portal-t');localStorage.removeItem('ridan-portal-cache')}}catch{}erroTela(err&&err.code||'falha')}}
+ const b=$('#boot');if(b){b.style.opacity='0';setTimeout(()=>b.remove(),500)}
+}
+boot();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&D&&Date.now()-ultimo>60e3)boot(true)});
+setInterval(()=>{if(document.visibilityState==='visible'&&D&&!$('.sheet')&&!$('.lb'))boot(true)},5*60e3);
+</script>
+</body>
+</html>

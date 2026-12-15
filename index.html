@@ -237,6 +237,7 @@ const I=(k,c='i')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="cu
 /* ---------- token ---------- */
 function getToken(){
  let t=(location.hash||'').replace(/^#\/?/,'').replace(/^t=/,'');
+ if(!t){const seg=decodeURIComponent(location.pathname.split('/').filter(Boolean).pop()||'');if(seg&&!/\.html?$/i.test(seg)&&seg!=='portal')t=seg}
  if(!t){const q=new URLSearchParams(location.search);t=q.get('t')||q.get('p')||''}
  t=t.trim();
  if(t){try{localStorage.setItem('ridan-portal-t',t)}catch{}}
@@ -310,7 +311,7 @@ function render(){
  go(tab,true);
  $('#share').onclick=compartilhar;
 }
-function go(t,silent){tab=t;$$('.page').forEach(x=>x.classList.toggle('on',x.dataset.p===t));$$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));if(!silent)window.scrollTo({top:0,behavior:'smooth'});try{history.replaceState(null,'',location.pathname+location.search+'#'+TOKEN)}catch{}}
+function go(t,silent){tab=t;$$('.page').forEach(x=>x.classList.toggle('on',x.dataset.p===t));$$('nav.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));if(!silent)window.scrollTo({top:0,behavior:'smooth'});}
 
 /* ---------- Início ---------- */
 function ring(pct){const r=40,c=2*Math.PI*r;return`<div class="ring"><svg viewBox="0 0 96 96"><circle cx="48" cy="48" r="${r}" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="48" cy="48" r="${r}" fill="none" stroke="url(#gg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-pct/100)}" style="transition:stroke-dashoffset 1.2s"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#c99a45"/><stop offset="1" stop-color="#e3bc72"/></linearGradient></defs></svg><div class="n">${Math.round(pct)}%<small>do plano</small></div></div>`}

@@ -786,8 +786,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cal]');if(
 /* ================= rodada 2: semáforo, conquistas, stories, comparativo, avisos ================= */
 const EQUIPE=(()=>{try{const q=new URLSearchParams(location.search).get('equipe');if(q==='1')localStorage.setItem('ridan-equipe','1');if(q==='0')localStorage.removeItem('ridan-equipe');return localStorage.getItem('ridan-equipe')==='1'}catch{return false}})();
 const LSK=k=>'rp3-'+k+'-'+TOKEN.slice(-12);
-const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(LSK(k))||'null');return v==null?d:v}catch{return d}};
-const lsSet=(k,v)=>{if(EQUIPE)return;try{localStorage.setItem(LSK(k),JSON.stringify(v))}catch{}};
+const SRV=new Set(['cq','flags','dias','abas']);let ESYNC=null;
+function syncEstado(){clearTimeout(ESYNC);ESYNC=setTimeout(async()=>{if(EQUIPE||!D)return;try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:TOKEN,acao:'estado',estado:D.estado})});const j=await r.json();if(j&&j.estado)D.estado=j.estado}catch{}},700)}
+const lsGet=(k,d)=>{if(SRV.has(k)){const v=D&&D.estado?D.estado[k]:null;return v==null?d:v}try{const v=JSON.parse(localStorage.getItem(LSK(k))||'null');return v==null?d:v}catch{return d}};
+const lsSet=(k,v)=>{if(EQUIPE)return;if(SRV.has(k)){if(D){D.estado=D.estado||{};D.estado[k]=v;syncEstado()}return}try{localStorage.setItem(LSK(k),JSON.stringify(v))}catch{}};
 function flag(k){if(EQUIPE)return;const f=lsGet('flags',{});if(!f[k]){f[k]=Date.now();lsSet('flags',f);setTimeout(checaConquistas,400)}}
 function marcaDia(){const d=lsGet('dias',[]);const h=TODAY();if(!d.includes(h)){d.push(h);lsSet('dias',d.slice(-60))}}
 function marcaAba(t){const a=lsGet('abas',[]);if(!a.includes(t)){a.push(t);lsSet('abas',a);if(a.length>=4)setTimeout(checaConquistas,400)}}

@@ -795,7 +795,7 @@ function calendario(){const C=D.calendario;if(!C||!C.meses||!Object.keys(C.meses
  <div class="xs mut">Orientações gerais da RIDAN. Para a sua lavoura, siga sempre o plano do seu consultor.</div></div></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cal]');if(!b)return;calMes=+b.dataset.cal;const s=$('#calsec');if(s){s.outerHTML=calendario();const nb=$('#calsec .seg.cal .on');nb&&nb.scrollIntoView({inline:'center',block:'nearest'})}});
 
-/* ================= rodada 2: semáforo, conquistas, stories, comparativo, avisos ================= */
+/* ================= rodada 2: semáforo, conquistas, comparativo, avisos ================= */
 const EQUIPE=(()=>{try{const q=new URLSearchParams(location.search).get('equipe');if(q==='1')localStorage.setItem('ridan-equipe','1');if(q==='0')localStorage.removeItem('ridan-equipe');return localStorage.getItem('ridan-equipe')==='1'}catch{return false}})();
 const LSK=k=>'rp3-'+k+'-'+TOKEN.slice(-12);
 const SRV=new Set(['cq','flags','dias','abas']);let ESYNC=null;
@@ -935,8 +935,7 @@ const CQ=[
   ['exp','🧭','Explorador','Abriu todas as abas do portal',c=>[c.abas,4]],
   ['d7','📱','Frequentador','Abriu o portal em 7 dias diferentes',c=>[c.diasP,7]],
   ['d30','🔥','Fã da lavoura','Abriu o portal em 30 dias diferentes',c=>[c.diasP,30]],
-  ['ind','💌','Embaixador','Indicou a RIDAN para alguém',c=>[c.f.ind?1:0,1]],
-  ['shr','📲','Orgulho da lavoura','Compartilhou uma conquista',c=>[c.f.shr?1:0,1]]]]
+  ['ind','💌','Embaixador','Indicou a RIDAN para alguém',c=>[c.f.ind?1:0,1]]]]
 ];
 function conquistas(){const c=ctx();const out=[];for(const [cat,l] of CQ)for(const [id,e,n,d,fn] of l){let [cur,goal]=fn(c);cur=Math.max(0,Math.min(cur||0,goal));out.push({id,e,n,d,cat,cur,goal,ok:cur>=goal})}return out}
 function cqCard(){const l=conquistas();const ok=l.filter(x=>x.ok);const seen=lsGet('cq',null)||[];
@@ -944,16 +943,16 @@ function cqCard(){const l=conquistas();const ok=l.filter(x=>x.ok);const seen=lsG
  const ult=ok.slice().sort((a,b)=>(seen.indexOf(b.id)===-1?1e9:seen.indexOf(b.id))-(seen.indexOf(a.id)===-1?1e9:seen.indexOf(a.id))).slice(0,6);
  return`<div class="sec"><div class="sec-h"><h2>🏆 Suas conquistas</h2><span class="sp"></span><button id="cqall">Ver todas</button></div><div class="card cq">
  <div class="row"><div class="cqn"><b>${ok.length}</b><span>de ${l.length}</span></div><div class="sp"><div class="cbar"><i style="width:${Math.round(100*ok.length/l.length)}%"></i></div><div class="xs mut" style="margin-top:6px">${ok.length?'Continue assim! Cada passo na lavoura vira uma conquista.':'Suas primeiras conquistas estão chegando.'}</div></div></div>
- ${ult.length?`<div class="badges">${ult.map(x=>`<button class="bdg ok" data-cqs="${x.id}" title="Compartilhar"><span>${x.e}</span><small>${esc(x.n)}</small></button>`).join('')}</div><div class="xs mut" style="margin-top:8px">Toque numa conquista para compartilhar no story do Instagram 📲</div>`:''}
+ ${ult.length?`<div class="badges">${ult.map(x=>`<div class="bdg ok"><span>${x.e}</span><small>${esc(x.n)}</small></div>`).join('')}</div>`:''}
  ${prox2.length?`<div class="xs mut b up" style="margin:14px 0 6px">Próximas conquistas</div>${prox2.map(x=>`<div class="nx"><span class="e">${x.e}</span><div class="sp"><div class="sm b">${esc(x.n)}</div><div class="xs mut">${esc(x.d)}</div><div class="cbar sm"><i style="width:${Math.round(100*x.cur/x.goal)}%"></i></div></div><span class="xs mut">${x.goal>1?x.cur+'/'+x.goal:''}</span></div>`).join('')}`:''}
  </div></div>`}
 function cqTodas(){const l=conquistas();const cats=[...new Set(l.map(x=>x.cat))];
- sheet(`Conquistas · ${l.filter(x=>x.ok).length} de ${l.length}`,`<div class="stack"><p class="sm mut" style="margin:0">Toque numa conquista desbloqueada para compartilhar no story do Instagram.</p>${cats.map(c=>`<div><div class="xs mut b up" style="margin:4px 2px 8px">${esc(c)}</div><div class="bgrid">${l.filter(x=>x.cat===c).map(x=>`<${x.ok?`button data-cqs="${x.id}"`:'div'} class="bdg ${x.ok?'ok':'lock'}"><span>${x.e}</span><b>${esc(x.n)}</b><small>${esc(x.d)}</small>${!x.ok&&x.goal>1?`<div class="cbar sm"><i style="width:${Math.round(100*x.cur/x.goal)}%"></i></div><small>${x.cur}/${x.goal}</small>`:''}${x.ok?'<em class="shr">📲 Compartilhar</em>':''}</${x.ok?'button':'div'}>`).join('')}</div></div>`).join('')}</div>`)}
+ sheet(`Conquistas · ${l.filter(x=>x.ok).length} de ${l.length}`,`<div class="stack">${cats.map(c=>`<div><div class="xs mut b up" style="margin:4px 2px 8px">${esc(c)}</div><div class="bgrid">${l.filter(x=>x.cat===c).map(x=>`<div class="bdg ${x.ok?'ok':'lock'}"><span>${x.e}</span><b>${esc(x.n)}</b><small>${esc(x.d)}</small>${!x.ok&&x.goal>1?`<div class="cbar sm"><i style="width:${Math.round(100*x.cur/x.goal)}%"></i></div><small>${x.cur}/${x.goal}</small>`:''}${x.ok?'<em class="shr">📲 Compartilhar</em>':''}</div>`).join('')}</div></div>`).join('')}</div>`)}
 function checaConquistas(){if(!D||EQUIPE)return;if(typeof FALA!=='undefined'&&FALA.on){setTimeout(checaConquistas,4000);return}const ok=conquistas().filter(x=>x.ok);const seen=lsGet('cq',null);
  if(seen==null){lsSet('cq',ok.map(x=>x.id));if(ok.length)setTimeout(()=>celebra(null,ok.length),900);return}
  const novas=ok.filter(x=>!seen.includes(x.id));if(!novas.length)return;lsSet('cq',[...seen,...novas.map(x=>x.id)]);setTimeout(()=>celebra(novas),500)}
 function celebra(novas,total){confete();const el=document.createElement('div');el.className='cqpop';
- el.innerHTML=novas?`<div class="in"><div class="big">${novas[0].e}</div><div class="xs up b" style="color:var(--gold)">${novas.length>1?novas.length+' novas conquistas!':'Nova conquista!'}</div><h3>${esc(novas.map(x=>x.n).join(' · '))}</h3><p>${esc(novas[0].d)}</p><button class="btn ig" data-cqs="${novas[0].id}" style="width:100%">${I('share')}Compartilhar no story</button><button class="btn ghost" style="width:100%;margin-top:8px">Uhuu! 🎉</button></div>`
+ el.innerHTML=novas?`<div class="in"><div class="big">${novas[0].e}</div><div class="xs up b" style="color:var(--gold)">${novas.length>1?novas.length+' novas conquistas!':'Nova conquista!'}</div><h3>${esc(novas.map(x=>x.n).join(' · '))}</h3><p>${esc(novas[0].d)}</p><button class="btn gold" style="width:100%">Uhuu! 🎉</button></div>`
   :`<div class="in"><div class="big">🏆</div><div class="xs up b" style="color:var(--gold)">Bem-vindo às conquistas</div><h3>Você já tem ${total} conquista${total>1?'s':''}!</h3><p>Cada visita, ação feita e análise vira uma conquista. Veja todas no Início.</p><button class="btn gold">Ver depois</button></div>`;
  document.body.appendChild(el);if(navigator.vibrate)navigator.vibrate([30,40,30]);el.addEventListener('click',e=>{if(e.target===el||e.target.closest('button')){el.remove();if(D)rerender()}})}
 function confete(){const cv=document.createElement('canvas');cv.className='confete';document.body.appendChild(cv);const W=cv.width=innerWidth*devicePixelRatio,H=cv.height=innerHeight*devicePixelRatio;const g=cv.getContext('2d');
@@ -996,56 +995,9 @@ document.addEventListener('click',e=>{
  if(e.target.closest('.audio .play'))flag('aud');
 },true);
 
-/* ---------- arte da conquista para o story do Instagram (1080×1920) ---------- */
 const imgP=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
 function wrapTxt(g,t,maxW){const ws=String(t).split(' ');const ls=[];let l='';for(const w of ws){const x=l?l+' '+w:w;if(g.measureText(x).width>maxW&&l){ls.push(l);l=w}else l=x}if(l)ls.push(l);return ls}
-async function arteConquista(x){
- try{await Promise.all(['700 80px Sora','700 40px Figtree','600 40px Figtree','400 40px Figtree'].map(f=>document.fonts.load(f)))}catch{}
- const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const g=cv.getContext('2d');
- // fundo: cafezal escurecido + degradê
- g.fillStyle='#0b0b0b';g.fillRect(0,0,W,H);
- try{const bg=await imgP('cafezal.webp');const r=Math.max(W/bg.width,H/bg.height);g.globalAlpha=.55;g.drawImage(bg,(W-bg.width*r)/2,(H-bg.height*r)/2,bg.width*r,bg.height*r);g.globalAlpha=1}catch{}
- let gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'rgba(11,11,11,.92)');gr.addColorStop(.45,'rgba(11,11,11,.55)');gr.addColorStop(1,'rgba(11,11,11,.96)');g.fillStyle=gr;g.fillRect(0,0,W,H);
- // brilho dourado atrás da medalha
- const cy=900;gr=g.createRadialGradient(W/2,cy,40,W/2,cy,560);gr.addColorStop(0,'rgba(227,188,114,.45)');gr.addColorStop(1,'rgba(227,188,114,0)');g.fillStyle=gr;g.fillRect(0,0,W,H);
- // raios
- g.save();g.translate(W/2,cy);g.globalAlpha=.10;g.fillStyle='#e3bc72';for(let i=0;i<24;i++){g.rotate(Math.PI/12);g.beginPath();g.moveTo(0,0);g.lineTo(-38,-620);g.lineTo(38,-620);g.closePath();g.fill()}g.restore();
- // logo
- try{const lg=await imgP('logo-v.webp');const lw=340,lh=lg.height*lw/lg.width;g.drawImage(lg,(W-lw)/2,230,lw,lh)}catch{}
- g.textAlign='center';g.fillStyle='#e3bc72';g.font='700 34px Figtree';
- const sp=t=>t.split('').join(String.fromCharCode(8202));g.fillText(sp('CONQUISTA DESBLOQUEADA'),W/2,610);
- g.strokeStyle='rgba(227,188,114,.6)';g.lineWidth=2;g.beginPath();g.moveTo(W/2-300,640);g.lineTo(W/2-60,640);g.moveTo(W/2+60,640);g.lineTo(W/2+300,640);g.stroke();
- g.fillStyle='#e3bc72';g.beginPath();g.arc(W/2,640,6,0,7);g.fill();
- // medalha
- const R=230;gr=g.createLinearGradient(W/2-R,cy-R,W/2+R,cy+R);gr.addColorStop(0,'#f6dc9c');gr.addColorStop(.5,'#c99a45');gr.addColorStop(1,'#f1d08a');
- g.fillStyle=gr;g.beginPath();g.arc(W/2,cy,R,0,7);g.fill();
- g.fillStyle='#14110b';g.beginPath();g.arc(W/2,cy,R-22,0,7);g.fill();
- g.strokeStyle='rgba(227,188,114,.5)';g.lineWidth=3;g.beginPath();g.arc(W/2,cy,R-44,0,7);g.stroke();
- g.font='220px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';g.textBaseline='middle';g.fillText(x.e,W/2,cy+12);g.textBaseline='alphabetic';
- // fita
- g.fillStyle='#e3bc72';const fy=cy+R-10;g.beginPath();g.moveTo(W/2-250,fy);g.lineTo(W/2+250,fy);g.lineTo(W/2+225,fy+42);g.lineTo(W/2+250,fy+84);g.lineTo(W/2-250,fy+84);g.lineTo(W/2-225,fy+42);g.closePath();g.fill();
- g.fillStyle='#14110b';g.font='700 34px Figtree';g.fillText(sp((x.cat||'').toUpperCase()),W/2,fy+55);
- // título e descrição
- g.fillStyle='#fff';g.font='700 84px Sora';let y=1330;for(const l of wrapTxt(g,x.n,900).slice(0,2)){g.fillText(l,W/2,y);y+=96}
- g.fillStyle='#d8d1c3';g.font='400 42px Figtree';y+=6;for(const l of wrapTxt(g,x.d,860).slice(0,3)){g.fillText(l,W/2,y);y+=56}
- // produtor
- const p=D.produtor;const loc=[p.propriedade,[p.municipio&&p.municipio.trim(),p.uf].filter(Boolean).join(' / ')].filter(Boolean).join(' · ');
- y+=40;g.fillStyle='#e3bc72';g.font='700 46px Figtree';g.fillText(first(p.nome)+' '+String(p.nome).trim().split(' ').slice(1).pop(),W/2,y);
- if(loc){y+=54;g.fillStyle='#bfb7a8';g.font='400 36px Figtree';g.fillText(loc,W/2,y)}
- // rodapé
- g.fillStyle='rgba(227,188,114,.14)';const bx=W/2-330,by=1700,bw=660,bh=96;g.beginPath();g.roundRect?g.roundRect(bx,by,bw,bh,48):g.rect(bx,by,bw,bh);g.fill();
- g.strokeStyle='rgba(227,188,114,.5)';g.lineWidth=2;g.stroke();
- g.fillStyle='#f2eee6';g.font='600 34px Figtree';g.fillText('Lavoura acompanhada pela',W/2,by+40);g.fillStyle='#e3bc72';g.font='700 34px Figtree';g.fillText('@ridancafeicultura',W/2,by+80);
- return new Promise(ok=>cv.toBlob(b=>ok(b),'image/png'))}
-async function compartilhaConquista(id){const x=conquistas().find(c=>c.id===id);if(!x||!x.ok)return;
- sheet('Compartilhar conquista',`<div class="stack"><div class="artebox"><div class="spin"></div></div><button class="btn ig" id="cqshare" style="width:100%" disabled>${I('share')}Compartilhar no story</button><button class="btn ghost" id="cqdown" style="width:100%" disabled>Baixar a imagem</button><p class="xs mut" style="text-align:center;margin:0">No menu que abrir, toque em <b>Instagram</b> e depois em <b>Story</b>. Se o Instagram não aparecer, baixe a imagem e publique pelo próprio Instagram.</p></div>`);
- const blob=await arteConquista(x);const url=URL.createObjectURL(blob);const box=$('.artebox');if(!box)return;box.innerHTML=`<img src="${url}" alt="Arte da conquista">`;
- const file=new File([blob],`conquista-ridan-${x.id}.png`,{type:'image/png'});
- const sb=$('#cqshare'),db=$('#cqdown');sb.disabled=false;db.disabled=false;
- const pode=navigator.canShare&&navigator.canShare({files:[file]});if(!pode){sb.style.display='none';db.className='btn gold';}
- sb.onclick=async()=>{try{await navigator.share({files:[file],title:'Conquista: '+x.n});flag('shr')}catch(e){if(e&&e.name!=='AbortError')toast('Não foi possível abrir o compartilhamento.')}};
- db.onclick=()=>{const a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();flag('shr');toast('Imagem salva. Publique no story pelo Instagram.')}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-cqs]');if(!b)return;e.preventDefault();e.stopPropagation();const pop=b.closest('.cqpop');if(pop)pop.remove();compartilhaConquista(b.dataset.cqs)},true);
+
 
 
 /* ---------- relatório falado ---------- */

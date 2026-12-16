@@ -452,7 +452,6 @@ function render(){
   <section class="page" data-p="docs">${pgDocs()}</section>
   <footer><img src="logo-hg.webp" alt="RIDAN Cafeicultura"><div><b>Consultoria em cafeicultura</b></div>
    <div class="upd" style="margin-top:6px"><i></i>Atualizado ${new Date(D.geradoEm).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</div>
-   <div class="fbtns">${PUSHST==='on'?'<span>🔔 Avisos ativos · <button class="lnk" id="pushoff">desativar</button></span>':PUSHST==='off'||PUSHST==='ios'?'<button class="lnk" id="pushon2">🔔 Receber avisos no celular</button>':''}<button class="lnk" id="indicar">💌 Indicar a RIDAN a um amigo</button></div>
    <div style="margin-top:6px">Página pessoal e exclusiva de ${esc(p.nome)}. Não compartilhe este link.</div></footer>
  </main>
  <nav class="tabs"><div class="in">
@@ -525,7 +524,7 @@ function pgInicio(){
  ${semResumo()}
  ${D.audioV?`<div class="sec" style="margin-top:0">${audioCard(D.audioV)}</div>`:''}
  ${nx}
- ${PUSHST==='off'||PUSHST==='ios'?(lsGet('pushdis',0)?'':pushCard()):''}
+ ${pushCard()}
  <div id="wxslot"></div>
  ${D.acoesPend.length?`<div class="sec"><div class="sec-h"><h2>✅ O que fazer agora</h2><span class="sp"></span>${falaBtn('acoes','Ouvir')}</div><div class="card">${D.acoesPend.map(acaoRow).join('')}</div></div>`:''}
  ${D.manRec.length?`<div class="sec"><div class="sec-h"><h2>🧪 Recomendações a aplicar</h2></div><div class="card">${D.manRec.map(manRow).join('')}</div></div>`:''}
@@ -537,6 +536,7 @@ function pgInicio(){
  <div class="sec"><div class="sec-h"><h2>Sua equipe RIDAN</h2></div><div class="stack">${(D.equipe||[]).length?D.equipe.map(consCard).join(''):consCard(D.cons)}</div></div>
  ${cqCard()}
  ${calendario()}
+ ${indicarCard()}
  </div>`}
 function acaoRow(a){const n=a.prazo?dias(a.prazo):null;const st=a.st;
  const badge=st==='feito'?'<span class="pill p-ok">Concluída</span>':st==='nao'?'<span class="pill p-mut">Não se aplica</span>':n==null?'':n<0?`<span class="pill p-bad">Prazo era ${fd(a.prazo)}</span>`:n<=7?`<span class="pill p-warn">Até ${fd(a.prazo)}</span>`:`<span class="pill p-gold">Até ${fd(a.prazo)}</span>`;
@@ -943,6 +943,9 @@ function confete(){const cv=document.createElement('canvas');cv.className='confe
  const cs=['#e3bc72','#c99a45','#2f8a4f','#f6f3ec','#c0392b','#2f6fd0'];const ps=Array.from({length:140},()=>({x:W/2+(Math.random()-.5)*W*.2,y:H*.35,vx:(Math.random()-.5)*W*.022,vy:-Math.random()*H*.025-H*.006,r:(4+Math.random()*6)*devicePixelRatio,c:cs[Math.random()*cs.length|0],a:Math.random()*6,va:(Math.random()-.5)*.3}));
  const t0=performance.now();(function f(t){g.clearRect(0,0,W,H);for(const p of ps){p.vy+=H*.0006;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);g.restore()}if(t-t0<2600)requestAnimationFrame(f);else cv.remove()})(t0)}
 
+/* ---------- indicar a RIDAN ---------- */
+function indicarCard(){return`<div class="card indica"><div class="row"><span style="font-size:30px">💌</span><div class="sp"><div class="b">Conhece alguém que planta café?</div><div class="xs mut">Indique a RIDAN para um vizinho ou amigo.</div></div></div><button class="btn wa" id="indicar" style="width:100%;margin-top:12px">${I('wa')}Indicar pelo WhatsApp</button></div>`}
+
 /* ---------- avisos no celular ---------- */
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -952,8 +955,8 @@ async function pushEstado(){try{if(!pushOk()||!D.pushKey){PUSHST=isIOS&&!standal
  const r=await navigator.serviceWorker.getRegistration('/');const s=r&&await r.pushManager.getSubscription();PUSHST=s?'on':'off';if(s)flag('push')}catch{PUSHST='off'}}
 function pushCard(){const h={
  on:`<div class="row"><span class="bell on">🔔</span><div class="sp"><div class="b">Avisos ativados</div><div class="xs mut">Você recebe no celular quando chegar relatório, recado ou visita marcada.</div></div><button class="lnk" id="pushoff">Desativar</button></div>`,
- off:`<div class="row"><span class="bell">🔔</span><div class="sp"><div class="b">Receba avisos no celular</div><div class="xs mut">Relatório novo, recado do consultor e lembrete na véspera da visita. Sem WhatsApp no meio.</div></div></div><div class="btns"><button class="btn gold" id="pushon">${I('check')}Ativar avisos</button><button class="btn ghost" id="pushdis">Agora não</button></div>`,
- ios:`<div class="row"><span class="bell">🔔</span><div class="sp"><div class="b">Avisos no iPhone</div><div class="xs mut">Toque em <b>Compartilhar</b> <span style="font-size:15px">⎋</span> e depois em <b>Adicionar à Tela de Início</b>. Abra o portal pelo novo ícone e ative os avisos aqui.</div></div></div><button class="lnk" id="pushdis" style="margin-top:8px">Agora não</button>`,
+ off:`<div class="row"><span class="bell">🔔</span><div class="sp"><div class="b">Receba avisos no celular</div><div class="xs mut">Relatório novo, recado do consultor e lembrete na véspera da visita. Sem WhatsApp no meio.</div></div></div><button class="btn gold" id="pushon" style="width:100%;margin-top:12px">${I('check')}Ativar avisos</button>`,
+ ios:`<div class="row"><span class="bell">🔔</span><div class="sp"><div class="b">Avisos no iPhone</div><div class="xs mut">Toque em <b>Compartilhar</b> <span style="font-size:15px">⎋</span> e depois em <b>Adicionar à Tela de Início</b>. Abra o portal pelo novo ícone e ative os avisos aqui.</div></div></div>`,
  negado:`<div class="row"><span class="bell">🔕</span><div class="sp"><div class="b">Avisos bloqueados</div><div class="xs mut">Para receber avisos, libere as notificações deste site nas configurações do navegador.</div></div></div>`}[PUSHST];
  return h?`<div class="card pushc" id="pushc">${h}</div>`:''}
 const b64u=s=>{const p='='.repeat((4-s.length%4)%4);const b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
@@ -972,8 +975,6 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#cqall')){cqTodas();return}
  const po=e.target.closest('#pushon');if(po){ativaPush(po);return}
  if(e.target.closest('#pushoff')){desativaPush();return}
- if(e.target.closest('#pushdis')){lsSet('pushdis',1);$('#pushc')?.remove();toast('Tudo bem. Dá para ativar depois no fim da página.');return}
- if(e.target.closest('#pushon2')){lsSet('pushdis',0);go('inicio');setTimeout(()=>{rerender();$('#pushc')?.scrollIntoView({behavior:'smooth',block:'center'})},80);return}
  if(e.target.closest('#indicar')){flag('ind');const txt=`Olá! Sou atendido pela RIDAN Cafeicultura, consultoria em café aqui no Nordeste, e recomendo. Conheça: https://produtor.ridancafeicultura.com e o Instagram @ridancafeicultura. Para falar com eles: https://wa.me/5584976048803`;open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');return}
  if(e.target.closest('.audio .play'))flag('aud');
 },true);

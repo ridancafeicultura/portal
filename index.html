@@ -304,6 +304,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px
 .fala{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--goldbg);color:#7a5a17;border-radius:99px;padding:7px 14px;font:700 13px Figtree,sans-serif;cursor:pointer;margin-top:10px}
 .fala.on{background:var(--black);color:var(--gold)}.fala.big{width:100%;justify-content:center;padding:12px;font-size:15px;margin:0}.sec-h .fala{margin-top:0}
 .fbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:12px}.fbtns .lnk,footer .lnk{color:var(--gold);background:none;border:0;font:600 13px Figtree,sans-serif;cursor:pointer;padding:0}
+.eqbar{position:fixed;left:0;right:0;bottom:calc(64px + var(--safe-b));z-index:30;background:#2f6fd0;color:#fff;font:700 12px Figtree,sans-serif;text-align:center;padding:6px 10px}
 </style>
 </head>
 <body>
@@ -376,7 +377,7 @@ async function load(){
  if(!r.ok)throw{code:'falha'};
  return r.json();
 }
-function apresentacao(){
+function apresentacao(){if(EQUIPE&&new URLSearchParams(location.search).get('equipe')==='1')setTimeout(()=>toast('Este aparelho agora é da equipe RIDAN: abrir o link de um produtor não conta conquistas para ele.'),800);
  document.title='RIDAN Cafeicultura · Portal do Produtor';document.body.style.paddingBottom='0';
  const F=[['📅','Visitas técnicas','Data da próxima visita e o histórico de tudo o que foi visto na lavoura, com fotos.'],['✅','Plano de ação','O que fazer em cada talhão, com prazos, e o que já foi concluído.'],['🧪','Análises e recomendações','Solo, folha e água explicados de um jeito fácil, com a evolução ao longo do tempo.'],['📂','Documentos','Relatórios, recomendações e laudos sempre à mão, em PDF.'],['🌦️','Tempo na propriedade','Previsão de 7 dias e chuva esperada para a sua região.'],['💬','Contato direto','Fale com o seu consultor pelo WhatsApp com um toque.']];
  $('#app').innerHTML=`<header class="hero" style="padding-bottom:64px"><div class="bgi"></div><div class="wrap">
@@ -436,6 +437,7 @@ function render(){
  const desde=p.desde?P(p.desde):null;
  document.title=`${p.nome} · RIDAN Cafeicultura`;
  $('#app').innerHTML=`
+ ${EQUIPE?'<div class="eqbar">👀 Modo equipe RIDAN: o que você faz aqui não conta para o produtor</div>':''}
  <div class="topbar" id="topbar"><div class="wrap"><img src="logo-hg.webp" alt="RIDAN Cafeicultura"><span class="who">${esc(p.nome)}</span></div></div>
  <header class="hero"><div class="bgi" id="herobg"></div><div class="wrap">
   <div class="top"><button class="iconbtn" id="share" aria-label="Compartilhar">${I('share')}</button></div>
@@ -782,10 +784,11 @@ function calendario(){const C=D.calendario;if(!C||!C.meses||!Object.keys(C.meses
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cal]');if(!b)return;calMes=+b.dataset.cal;const s=$('#calsec');if(s){s.outerHTML=calendario();const nb=$('#calsec .seg.cal .on');nb&&nb.scrollIntoView({inline:'center',block:'nearest'})}});
 
 /* ================= rodada 2: semáforo, conquistas, stories, comparativo, avisos ================= */
-const LSK=k=>'rp2-'+k+'-'+TOKEN.slice(-12);
+const EQUIPE=(()=>{try{const q=new URLSearchParams(location.search).get('equipe');if(q==='1')localStorage.setItem('ridan-equipe','1');if(q==='0')localStorage.removeItem('ridan-equipe');return localStorage.getItem('ridan-equipe')==='1'}catch{return false}})();
+const LSK=k=>'rp3-'+k+'-'+TOKEN.slice(-12);
 const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(LSK(k))||'null');return v==null?d:v}catch{return d}};
-const lsSet=(k,v)=>{try{localStorage.setItem(LSK(k),JSON.stringify(v))}catch{}};
-function flag(k){const f=lsGet('flags',{});if(!f[k]){f[k]=Date.now();lsSet('flags',f);setTimeout(checaConquistas,400)}}
+const lsSet=(k,v)=>{if(EQUIPE)return;try{localStorage.setItem(LSK(k),JSON.stringify(v))}catch{}};
+function flag(k){if(EQUIPE)return;const f=lsGet('flags',{});if(!f[k]){f[k]=Date.now();lsSet('flags',f);setTimeout(checaConquistas,400)}}
 function marcaDia(){const d=lsGet('dias',[]);const h=TODAY();if(!d.includes(h)){d.push(h);lsSet('dias',d.slice(-60))}}
 function marcaAba(t){const a=lsGet('abas',[]);if(!a.includes(t)){a.push(t);lsSet('abas',a);if(a.length>=4)setTimeout(checaConquistas,400)}}
 
@@ -932,7 +935,7 @@ function cqCard(){const l=conquistas();const ok=l.filter(x=>x.ok);const seen=lsG
  </div></div>`}
 function cqTodas(){const l=conquistas();const cats=[...new Set(l.map(x=>x.cat))];
  sheet(`Conquistas · ${l.filter(x=>x.ok).length} de ${l.length}`,`<div class="stack"><p class="sm mut" style="margin:0">Toque numa conquista desbloqueada para compartilhar no story do Instagram.</p>${cats.map(c=>`<div><div class="xs mut b up" style="margin:4px 2px 8px">${esc(c)}</div><div class="bgrid">${l.filter(x=>x.cat===c).map(x=>`<${x.ok?`button data-cqs="${x.id}"`:'div'} class="bdg ${x.ok?'ok':'lock'}"><span>${x.e}</span><b>${esc(x.n)}</b><small>${esc(x.d)}</small>${!x.ok&&x.goal>1?`<div class="cbar sm"><i style="width:${Math.round(100*x.cur/x.goal)}%"></i></div><small>${x.cur}/${x.goal}</small>`:''}${x.ok?'<em class="shr">📲 Compartilhar</em>':''}</${x.ok?'button':'div'}>`).join('')}</div></div>`).join('')}</div>`)}
-function checaConquistas(){if(!D)return;if(typeof FALA!=='undefined'&&FALA.on){setTimeout(checaConquistas,4000);return}const ok=conquistas().filter(x=>x.ok);const seen=lsGet('cq',null);
+function checaConquistas(){if(!D||EQUIPE)return;if(typeof FALA!=='undefined'&&FALA.on){setTimeout(checaConquistas,4000);return}const ok=conquistas().filter(x=>x.ok);const seen=lsGet('cq',null);
  if(seen==null){lsSet('cq',ok.map(x=>x.id));if(ok.length)setTimeout(()=>celebra(null,ok.length),900);return}
  const novas=ok.filter(x=>!seen.includes(x.id));if(!novas.length)return;lsSet('cq',[...seen,...novas.map(x=>x.id)]);setTimeout(()=>celebra(novas),500)}
 function celebra(novas,total){confete();const el=document.createElement('div');el.className='cqpop';

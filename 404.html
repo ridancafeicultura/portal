@@ -300,34 +300,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px
 .confete{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
 .artebox{display:grid;place-items:center;min-height:300px}.artebox img{width:min(300px,70vw);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .spin{width:38px;height:38px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--gold);animation:rot 1s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
-.stbar{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.stbar::-webkit-scrollbar{display:none}
-.stc{flex:none;border:0;background:none;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;cursor:pointer}
-.stc .sring{display:block;padding:3px;border-radius:50%;background:#cfc7b7}.stc.novo .sring{background:conic-gradient(#e3bc72,#c99a45,#f6dc9c,#e3bc72)}
-.stc .img{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#1d1b17 center/cover;border:3px solid var(--bg);font-size:24px}
-.stc small{font-size:11.5px;font-weight:600;color:var(--mut)}
-.story{position:fixed;inset:0;z-index:80;background:#000;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
-.story .bars{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:10px;right:10px;display:flex;gap:4px;z-index:3}
-.story .bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}.story .bars b{display:block;height:100%;width:0;background:#fff}
-.story .sx{position:absolute;top:calc(22px + env(safe-area-inset-top,0px));right:10px;z-index:4;border:0;background:none;color:#fff;padding:8px}.story .sx svg{width:26px;height:26px}
-.story .stage,.story .slide{position:absolute;inset:0}
-.story .slide{display:flex;align-items:flex-end;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--c,#c99a45) 55%,#1d1b17),#0b0b0b 75%);animation:fade .35s}
-.story .slide.foto .bgimg{position:absolute;inset:0;background:var(--bg) center/cover;animation:kb 9s ease-out forwards}
-.story .slide.foto::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 25%,rgba(0,0,0,.2) 50%,rgba(0,0,0,.88))}
-@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}@keyframes fade{from{opacity:.3}to{opacity:1}}
-.story .ct{position:relative;z-index:2;width:100%;max-width:640px;margin:0 auto;padding:24px 22px calc(46px + env(safe-area-inset-bottom,0px))}
-.story .cap{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:70vh;justify-content:center}
-.story .cap .lg{width:200px;margin-bottom:20px}.story .k{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.story h2{font:700 30px Sora,sans-serif;margin:0;line-height:1.2}.story p{font-size:18px;line-height:1.45;margin:0}.story p.big{font-size:21px}
-.story .who{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:16px}.story .who img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
-.story .hint{margin-top:30px;font-size:13px;opacity:.7}
-.story .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.story .chip{border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.18);backdrop-filter:blur(6px)}
-.story .chip.sev-alta{background:#c0392b}.story .chip.sev-media{background:#d9a21b;color:#1a1408}.story .chip.sev-baixa{background:#2f8a4f}
-.story .acb{margin-top:16px;background:rgba(227,188,114,.95);color:#1a1408;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}.story .acb .k{color:#5a4518}.story .acb b{font-size:17px}
-.story .aud-big{font-size:80px;margin:10px 0}.story .pulse{display:inline-block;animation:pulse 1s ease-in-out infinite alternate}@keyframes pulse{from{transform:scale(.9)}to{transform:scale(1.1)}}
-.story .end{background:#fff;color:var(--ink);border-radius:20px;padding:14px;margin:14px 0;width:100%;max-width:360px}
-.story .nav{display:none}
 .pushc .row,.indica .row{gap:12px}.bell{font-size:28px}.bell.on{animation:ring 1.4s ease-in-out 1}@keyframes ring{20%,60%{transform:rotate(14deg)}40%,80%{transform:rotate(-14deg)}}
-.vstory{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--black);color:var(--gold);border-radius:99px;padding:7px 14px;font:700 13px Figtree,sans-serif;margin-top:10px;cursor:pointer}.vstory svg{width:14px;height:14px}
 </style>
 </head>
 <body>
@@ -537,7 +510,6 @@ function pgInicio(){
  const ult=D.realizadas[0];
  const fotosUlt=ult?(ult.obs||[]).flatMap(o=>o.fotos||[]).filter(U):[];
  return`<div class="stack">
- ${storiesBar()}
  <div class="card"><div class="prog">${tot?ring(pct):`<div class="ring"><div class="n" style="font-size:30px">🌱</div></div>`}
   <div><h3 style="font-size:17px">${tot?(pct>=100?'Parabéns! Plano de ação em dia.':pct>=50?'Ótimo ritmo! Sua lavoura está evoluindo.':'Vamos juntos! Cada passo conta.'):'Sua jornada começou'}</h3>
   <div class="sm mut" style="margin-top:4px">${tot?`${ok} de ${tot} ações do plano já concluídas.`:'Aqui você acompanha tudo o que fazemos pela sua lavoura.'}</div></div></div>
@@ -557,7 +529,7 @@ function pgInicio(){
   <div class="card"><button class="vcard" data-vis="${esc(ult.id)}"><div class="row"><div class="dt">${fdl(ult.data)}</div><span class="sp"></span>${I('chev')}</div>
   <div class="sm mut">${esc(ult.tipo)}${(ult.obs||[]).length?' · '+ult.obs.length+' observaç'+(ult.obs.length===1?'ão':'ões'):''}</div>
   ${ult.conclusao||ult.relatorio?`<p>${esc(ult.conclusao||ult.relatorio)}</p>`:''}
-  ${fotosUlt.length?`<div class="thumbs">${fotosUlt.slice(0,4).map(f=>`<img src="${esc(U(f))}" alt="" loading="lazy">`).join('')}${fotosUlt.length>4?`<div class="more">+${fotosUlt.length-4}</div>`:''}</div>`:''}</button><button class="vstory" data-story="${esc(ult.id)}">${I('play')}Ver em stories</button>${estrelas(ult)}</div></div>`:''}
+  ${fotosUlt.length?`<div class="thumbs">${fotosUlt.slice(0,4).map(f=>`<img src="${esc(U(f))}" alt="" loading="lazy">`).join('')}${fotosUlt.length>4?`<div class="more">+${fotosUlt.length-4}</div>`:''}</div>`:''}</button>${estrelas(ult)}</div></div>`:''}
  <div class="sec"><div class="sec-h"><h2>Sua equipe RIDAN</h2></div><div class="stack">${(D.equipe||[]).length?D.equipe.map(consCard).join(''):consCard(D.cons)}</div></div>
  ${cqCard()}
  ${regiaoCard()}
@@ -600,7 +572,7 @@ function visitaCard(v){const fotos=(v.obs||[]).flatMap(o=>o.fotos||[]).filter(U)
  ${temas.length?`<div class="meta">${temas.map(t=>{const m=TEMAS[t]||TEMAS.geral;return`<span class="pill p-mut"><span class="tema xs"><i style="background:${m.c}"></i>${esc(m.n)}</span></span>`}).join('')}</div>`:''}
  ${v.conclusao||v.relatorio?`<p>${esc(v.conclusao||v.relatorio)}</p>`:''}
  ${fotos.length?`<div class="thumbs">${fotos.slice(0,4).map(f=>`<img src="${esc(U(f))}" alt="" loading="lazy">`).join('')}${fotos.length>4?`<div class="more">+${fotos.length-4}</div>`:''}</div>`:''}
- </button>${v.status==='realizada'?`<button class="vstory" data-story="${esc(v.id)}">${I('play')}Ver em stories</button>`:''}</div></div>`}
+ </button></div></div>`}
 function abrirVisita(id){const v=(D.visitas||[]).find(x=>x.id===id);if(!v)return;
  const rel=(D.documentos||[]).find(a=>a.id===v.relAnexoId)||(D.documentos||[]).find(a=>a.visitaId===v.id&&/relat/i.test(a.categoria));
  const fotos=[];const obsH=(v.obs||[]).map(o=>{const m=TEMAS[o.tema]||TEMAS.geral;const fs=(o.fotos||[]).filter(U);
@@ -822,7 +794,7 @@ function calendario(){const C=D.calendario;if(!C||!C.meses||!Object.keys(C.meses
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cal]');if(!b)return;calMes=+b.dataset.cal;const s=$('#calsec');if(s){s.outerHTML=calendario();const nb=$('#calsec .seg.cal .on');nb&&nb.scrollIntoView({inline:'center',block:'nearest'})}});
 
 /* ================= rodada 2: semáforo, conquistas, stories, comparativo, avisos ================= */
-const LSK=k=>'rp-'+k+'-'+TOKEN.slice(-12);
+const LSK=k=>'rp2-'+k+'-'+TOKEN.slice(-12);
 const lsGet=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(LSK(k))||'null');return v==null?d:v}catch{return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(LSK(k),JSON.stringify(v))}catch{}};
 function flag(k){const f=lsGet('flags',{});if(!f[k]){f[k]=Date.now();lsSet('flags',f);setTimeout(checaConquistas,400)}}
@@ -872,8 +844,7 @@ function semDetalhe(i){const t=semaforo()[i];if(!t)return;const [cor,lab]=STC[t.
  const fotos=t.obs.flatMap(o=>(o.fotos||[]).filter(U));
  sheet(t.nome,`<div class="stack"><div class="card" style="border-left:6px solid ${cor}"><div class="b" style="color:${cor}">${lab}</div><ul class="why">${t.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>${t.v?`<div class="xs mut">Última visita que olhou este talhão: ${fdl(t.v.data)}</div>`:''}</div>
  ${t.obs.length?t.obs.map(o=>{const m=TEMAS[o.tema]||TEMAS.geral;return`<div class="card"><div class="row" style="gap:8px;flex-wrap:wrap"><span class="tema"><i style="background:${m.c}"></i>${m.e} ${esc(m.n)}</span>${o.sev&&SEV[o.sev]?`<span class="pill ${SEV[o.sev][1]}">Intensidade ${SEV[o.sev][0].toLowerCase()}</span>`:''}</div>${o.texto?`<p class="sm" style="margin:8px 0 0">${esc(o.texto)}</p>`:''}${o.acao?`<div class="xs" style="margin-top:6px"><b>O que fazer:</b> ${esc(o.acao.t)}</div>`:''}</div>`}).join(''):''}
- ${fotos.length?`<div class="thumbs">${fotos.slice(0,8).map((f,j)=>`<img src="${esc(U(f))}" alt="" data-lb="sheet" data-i="${j}">`).join('')}</div>`:''}
- ${t.v?`<button class="btn dark" style="width:100%" data-story="${esc(t.v.id)}">${I('play')}Ver a visita em stories</button>`:''}</div>`,{fotos:fotos.map(f=>({f}))})}
+ ${fotos.length?`<div class="thumbs">${fotos.slice(0,8).map((f,j)=>`<img src="${esc(U(f))}" alt="" data-lb="sheet" data-i="${j}">`).join('')}</div>`:''}</div>`,{fotos:fotos.map(f=>({f}))})}
 
 /* ---------- comparativo da região ---------- */
 function regiaoCard(){const R=D.regiao;if(!R||!R.length)return'';
@@ -953,7 +924,6 @@ const CQ=[
   ['av1','⭐','Voz ativa','Avaliou uma visita',c=>[c.avs,1]],
   ['av5','🗣️','Opinião que conta','Avaliou 5 visitas',c=>[c.avs,5]],
   ['aud','🎧','Ouvidos atentos','Ouviu um recado do consultor',c=>[c.f.aud?1:0,1]],
-  ['sto','🎬','Cinema na lavoura','Assistiu uma visita em stories',c=>[c.f.sto?1:0,1]],
   ['push','🔔','Sempre por dentro','Ativou os avisos no celular',c=>[c.f.push?1:0,1]],
   ['exp','🧭','Explorador','Abriu todas as abas do portal',c=>[c.abas,4]],
   ['d7','📱','Frequentador','Abriu o portal em 7 dias diferentes',c=>[c.diasP,7]],
@@ -983,40 +953,6 @@ function confete(){const cv=document.createElement('canvas');cv.className='confe
  const cs=['#e3bc72','#c99a45','#2f8a4f','#f6f3ec','#c0392b','#2f6fd0'];const ps=Array.from({length:140},()=>({x:W/2+(Math.random()-.5)*W*.2,y:H*.35,vx:(Math.random()-.5)*W*.022,vy:-Math.random()*H*.025-H*.006,r:(4+Math.random()*6)*devicePixelRatio,c:cs[Math.random()*cs.length|0],a:Math.random()*6,va:(Math.random()-.5)*.3}));
  const t0=performance.now();(function f(t){g.clearRect(0,0,W,H);for(const p of ps){p.vy+=H*.0006;p.x+=p.vx;p.y+=p.vy;p.a+=p.va;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);g.restore()}if(t-t0<2600)requestAnimationFrame(f);else cv.remove()})(t0)}
 
-/* ---------- visita em stories ---------- */
-let STO=null;
-function storiesBar(){const l=D.realizadas.slice(0,8);if(!l.length)return'';const vistos=lsGet('stov',[]);
- return`<div class="stbar">${l.map(v=>{const f=(v.obs||[]).flatMap(o=>o.fotos||[]).map(U).find(Boolean);const novo=!vistos.includes(v.id);return`<button class="stc${novo?' novo':''}" data-story="${esc(v.id)}"><span class="sring"><span class="img" style="${f?`background-image:url('${esc(f)}')`:''}">${f?'':'☕'}</span></span><small>${esc(fd(v.data).slice(0,5))}</small></button>`}).join('')}</div>`}
-function montaSlides(v){const cs=(v.consultores||[]).map(id=>D.consById[id]).filter(Boolean);const c=cs[0]||D.cons;const fotos=(v.obs||[]).flatMap(o=>o.fotos||[]).map(U).filter(Boolean);
- const S=[];S.push({bg:fotos[0],h:`<div class="cap"><img src="logo-hg.webp" alt="" class="lg"><div class="k">Visita técnica</div><h2>${cap(DIAS[P(v.data).getDay()])}, ${fdl(v.data)}</h2>${c?`<div class="who">${U(c.foto)?`<img src="${esc(U(c.foto))}" alt="">`:''}<span>com <b>${esc(cs.map(x=>first(x.nome)).join(' e ')||first(c.nome))}</b></span></div>`:''}<div class="hint">Toque para avançar →</div></div>`});
- for(const o of v.obs||[]){const m=TEMAS[o.tema]||TEMAS.geral;const fs=(o.fotos||[]).map(U).filter(Boolean);
-  S.push({bg:fs[0],cor:m.c,h:`<div class="obsl"><div class="chips"><span class="chip" style="background:${m.c}">${m.e} ${esc(m.n)}</span>${o.sev&&SEV[o.sev]?`<span class="chip sev-${o.sev}">Intensidade ${SEV[o.sev][0].toLowerCase()}</span>`:''}${o.talhao?`<span class="chip lt">📍 ${esc(o.talhao)}</span>`:''}</div>${o.texto?`<p>${esc(o.texto)}</p>`:''}${o.acao?`<div class="acb"><div class="k">O que fazer</div><b>${esc(o.acao.t)}</b>${o.acao.prazo?`<small>até ${fd(o.acao.prazo)}</small>`:''}</div>`:''}</div>`,dur:o.texto&&o.texto.length>160?9000:7000});
-  for(const f of fs.slice(1,3))S.push({bg:f,h:`<div class="obsl"><div class="chips"><span class="chip" style="background:${m.c}">${m.e} ${esc(m.n)}</span></div></div>`,dur:4500})}
- if(v.conclusao||v.relatorio)S.push({h:`<div class="cap"><div class="k">Resumo do consultor</div><p class="big">${esc(v.conclusao||v.relatorio)}</p></div>`,dur:9000});
- if(v.audio&&U(v.audio.arquivo))S.push({audio:U(v.audio.arquivo),h:`<div class="cap"><div class="k">Recado do consultor</div><div class="aud-big"><span class="pulse">🎙️</span></div><p>${esc(c?first(c.nome):'Seu consultor')} gravou uma mensagem para você.</p><div class="xs" style="opacity:.8">Tocando… toque e segure para pausar</div></div>`,dur:Math.max(5000,(v.audio.dur||20)*1000+800)});
- S.push({h:`<div class="cap"><div class="k">Fim da visita</div><h2>Obrigado, ${esc(first(D.produtor.nome))}!</h2><div class="end">${estrelas(v,true)}</div><button class="btn gold" data-stfull="${esc(v.id)}">Ver relatório completo</button></div>`,dur:15000,end:1});
- return S}
-function abreStory(vid){const v=D.realizadas.find(x=>x.id===vid);if(!v)return;const S=montaSlides(v);
- const el=document.createElement('div');el.className='story';
- el.innerHTML=`<div class="bars">${S.map(()=>'<i><b></b></i>').join('')}</div><button class="sx" aria-label="Fechar">${I('x')}</button><div class="stage"></div><div class="nav l"></div><div class="nav r"></div>`;
- document.body.appendChild(el);document.body.style.overflow='hidden';history.pushState({story:1},'');
- STO={el,S,i:-1,t:0,el0:0,paused:false,v,a:null};const onPop=()=>{fechaStory(true);removeEventListener('popstate',onPop)};addEventListener('popstate',onPop);STO.onPop=onPop;
- const vis=lsGet('stov',[]);if(!vis.includes(vid)){vis.push(vid);lsSet('stov',vis.slice(-80))}flag('sto');
- el.querySelector('.sx').onclick=()=>history.back();
- let down=0,y0=0;el.addEventListener('pointerdown',e=>{if(e.target.closest('button,.aval'))return;down=Date.now();y0=e.clientY;STO.paused=true;STO.a&&STO.a.pause()});
- el.addEventListener('pointerup',e=>{if(!down)return;const held=Date.now()-down;down=0;STO.paused=false;if(STO.a&&STO.a.paused)STO.a.play().catch(()=>{});
-  if(e.clientY-y0>90){history.back();return}if(held<250){if(e.clientX<innerWidth*.3)vaiSlide(STO.i-1);else vaiSlide(STO.i+1)}});
- vaiSlide(0);STO.raf=requestAnimationFrame(tick)}
-function vaiSlide(i){const T=STO;if(!T)return;if(i<0)i=0;if(i>=T.S.length){history.back();return}
- if(T.a){T.a.pause();T.a=null}T.i=i;T.t=0;const s=T.S[i];const st=T.el.querySelector('.stage');
- st.innerHTML=`<div class="slide${s.bg?' foto':''}" style="${s.bg?`--bg:url('${s.bg}')`:''}${s.cor?`;--c:${s.cor}`:''}">${s.bg?'<div class="bgimg"></div>':''}<div class="ct">${s.h}</div></div>`;
- $$('.bars i',T.el).forEach((b,j)=>b.firstChild.style.width=j<i?'100%':'0%');
- if(s.audio){T.a=new Audio(s.audio);T.a.play().then(()=>flag('aud')).catch(()=>{})}}
-function tick(ts){const T=STO;if(!T)return;const dt=T.last?ts-T.last:0;T.last=ts;const s=T.S[T.i];
- if(!T.paused&&s){T.t+=dt;const dur=s.dur||6000;const k=Math.min(1,T.t/dur);const b=$$('.bars i',T.el)[T.i];if(b)b.firstChild.style.width=(k*100)+'%';if(k>=1&&!s.end)vaiSlide(T.i+1)}
- T.raf=requestAnimationFrame(tick)}
-function fechaStory(fromPop){const T=STO;if(!T)return;cancelAnimationFrame(T.raf);if(T.a)T.a.pause();T.el.remove();document.body.style.overflow='';STO=null;if(!fromPop&&T.onPop)removeEventListener('popstate',T.onPop);setTimeout(()=>{if(D)rerender()},50)}
-
 /* ---------- avisos no celular ---------- */
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -1044,8 +980,6 @@ async function desativaPush(){try{const reg=await navigator.serviceWorker.getReg
 function indicarCard(){return`<div class="card indica"><div class="row"><span style="font-size:30px">💌</span><div class="sp"><div class="b">Conhece alguém que planta café?</div><div class="xs mut">Indique a RIDAN para um vizinho ou amigo.</div></div></div><button class="btn wa" id="indicar" style="width:100%;margin-top:12px">${I('wa')}Indicar pelo WhatsApp</button></div>`}
 
 document.addEventListener('click',e=>{
- const s=e.target.closest('[data-story]');if(s){e.preventDefault();if($('.sheet'))history.back();setTimeout(()=>abreStory(s.dataset.story),$('.sheet')?120:0);return}
- const sf=e.target.closest('[data-stfull]');if(sf){const id=sf.dataset.stfull;history.back();setTimeout(()=>abrirVisita(id),150);return}
  const sm=e.target.closest('[data-sem]');if(sm){semDetalhe(+sm.dataset.sem);return}
  if(e.target.closest('#cqall')){cqTodas();return}
  const po=e.target.closest('#pushon');if(po){ativaPush(po);return}

@@ -301,6 +301,9 @@ textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px
 .artebox{display:grid;place-items:center;min-height:300px}.artebox img{width:min(300px,70vw);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .spin{width:38px;height:38px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--gold);animation:rot 1s linear infinite}@keyframes rot{to{transform:rotate(360deg)}}
 .pushc .row,.indica .row{gap:12px}.bell{font-size:28px}.bell.on{animation:ring 1.4s ease-in-out 1}@keyframes ring{20%,60%{transform:rotate(14deg)}40%,80%{transform:rotate(-14deg)}}
+.fala{display:inline-flex;align-items:center;gap:6px;border:0;background:var(--goldbg);color:#7a5a17;border-radius:99px;padding:7px 14px;font:700 13px Figtree,sans-serif;cursor:pointer;margin-top:10px}
+.fala.on{background:var(--black);color:var(--gold)}.fala.big{width:100%;justify-content:center;padding:12px;font-size:15px;margin:0}.sec-h .fala{margin-top:0}
+.fbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-top:12px}.fbtns .lnk,footer .lnk{color:var(--gold);background:none;border:0;font:600 13px Figtree,sans-serif;cursor:pointer;padding:0}
 </style>
 </head>
 <body>
@@ -449,6 +452,7 @@ function render(){
   <section class="page" data-p="docs">${pgDocs()}</section>
   <footer><img src="logo-hg.webp" alt="RIDAN Cafeicultura"><div><b>Consultoria em cafeicultura</b></div>
    <div class="upd" style="margin-top:6px"><i></i>Atualizado ${new Date(D.geradoEm).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</div>
+   <div class="fbtns">${PUSHST==='on'?'<span>🔔 Avisos ativos · <button class="lnk" id="pushoff">desativar</button></span>':PUSHST==='off'||PUSHST==='ios'?'<button class="lnk" id="pushon2">🔔 Receber avisos no celular</button>':''}<button class="lnk" id="indicar">💌 Indicar a RIDAN a um amigo</button></div>
    <div style="margin-top:6px">Página pessoal e exclusiva de ${esc(p.nome)}. Não compartilhe este link.</div></footer>
  </main>
  <nav class="tabs"><div class="in">
@@ -521,21 +525,18 @@ function pgInicio(){
  ${semResumo()}
  ${D.audioV?`<div class="sec" style="margin-top:0">${audioCard(D.audioV)}</div>`:''}
  ${nx}
- ${pushCard()}
+ ${PUSHST==='off'||PUSHST==='ios'?(lsGet('pushdis',0)?'':pushCard()):''}
  <div id="wxslot"></div>
- ${D.acoesPend.length?`<div class="sec"><div class="sec-h"><h2>✅ O que fazer agora</h2></div><div class="card">${D.acoesPend.map(acaoRow).join('')}</div></div>`:''}
+ ${D.acoesPend.length?`<div class="sec"><div class="sec-h"><h2>✅ O que fazer agora</h2><span class="sp"></span>${falaBtn('acoes','Ouvir')}</div><div class="card">${D.acoesPend.map(acaoRow).join('')}</div></div>`:''}
  ${D.manRec.length?`<div class="sec"><div class="sec-h"><h2>🧪 Recomendações a aplicar</h2></div><div class="card">${D.manRec.map(manRow).join('')}</div></div>`:''}
  ${ult?`<div class="sec"><div class="sec-h"><h2>Última visita</h2><span class="sp"></span><button data-tab="visitas">Ver todas</button></div>
   <div class="card"><button class="vcard" data-vis="${esc(ult.id)}"><div class="row"><div class="dt">${fdl(ult.data)}</div><span class="sp"></span>${I('chev')}</div>
   <div class="sm mut">${esc(ult.tipo)}${(ult.obs||[]).length?' · '+ult.obs.length+' observaç'+(ult.obs.length===1?'ão':'ões'):''}</div>
   ${ult.conclusao||ult.relatorio?`<p>${esc(ult.conclusao||ult.relatorio)}</p>`:''}
-  ${fotosUlt.length?`<div class="thumbs">${fotosUlt.slice(0,4).map(f=>`<img src="${esc(U(f))}" alt="" loading="lazy">`).join('')}${fotosUlt.length>4?`<div class="more">+${fotosUlt.length-4}</div>`:''}</div>`:''}</button>${estrelas(ult)}</div></div>`:''}
+  ${fotosUlt.length?`<div class="thumbs">${fotosUlt.slice(0,4).map(f=>`<img src="${esc(U(f))}" alt="" loading="lazy">`).join('')}${fotosUlt.length>4?`<div class="more">+${fotosUlt.length-4}</div>`:''}</div>`:''}</button>${falaBtn(ult.id,'Ouvir o relatório')}${estrelas(ult)}</div></div>`:''}
  <div class="sec"><div class="sec-h"><h2>Sua equipe RIDAN</h2></div><div class="stack">${(D.equipe||[]).length?D.equipe.map(consCard).join(''):consCard(D.cons)}</div></div>
  ${cqCard()}
- ${regiaoCard()}
  ${calendario()}
- ${indicarCard()}
- ${jornada()}
  </div>`}
 function acaoRow(a){const n=a.prazo?dias(a.prazo):null;const st=a.st;
  const badge=st==='feito'?'<span class="pill p-ok">Concluída</span>':st==='nao'?'<span class="pill p-mut">Não se aplica</span>':n==null?'':n<0?`<span class="pill p-bad">Prazo era ${fd(a.prazo)}</span>`:n<=7?`<span class="pill p-warn">Até ${fd(a.prazo)}</span>`:`<span class="pill p-gold">Até ${fd(a.prazo)}</span>`;
@@ -544,18 +545,6 @@ function acaoRow(a){const n=a.prazo?dias(a.prazo):null;const st=a.st;
  <div class="meta">${badge}<span class="tema xs"><i style="background:${tm.c}"></i>${esc(tm.n)}</span>${a.o.talhao?`<span class="xs mut">· ${esc(a.o.talhao)}</span>`:''}</div>${a.res?`<div class="xs mut" style="margin-top:4px">${esc(a.res)}</div>`:''}${acaoResp(a)}</div></div>`}
 function manRow(m){const it=(m.itens||[]).map(i=>[i.produto,i.dose&&i.dose+' '+(i.unid||'')].filter(Boolean).join(' · ')).filter(Boolean);
  return`<div class="acao"><div class="chk"></div><div class="sp"><div class="t">${esc(m.operacao||m.titulo||'Manejo')}</div>${it.length?`<div class="sm" style="margin-top:2px">${it.map(esc).join('<br>')}</div>`:''}<div class="meta"><span class="pill p-gold">Recomendado em ${fd(m.data)}</span>${m.talhao?`<span class="xs mut">${esc(m.talhao)}</span>`:''}</div>${m.obs?`<div class="xs mut" style="margin-top:4px">${esc(m.obs)}</div>`:''}</div></div>`}
-function jornada(){
- const ev=[];const p=D.produtor;
- if(p.desde)ev.push({d:p.desde,e:'🤝',t:'Início do acompanhamento com a RIDAN'});
- for(const v of D.realizadas)ev.push({d:v.data,e:'👣',t:`${v.tipo}${(v.obs||[]).length?' · '+v.obs.length+' observações':''}`});
- for(const a of D.solo||[])ev.push({d:a.data,e:'🧪',t:`Análise de solo${a.talhao?' · '+a.talhao:''}`});
- for(const a of D.agua||[])ev.push({d:a.data,e:'💧',t:a.tipo==='pot'?'Análise de potabilidade da água':'Análise de água para irrigação'});
- for(const a of D.foliar||[])ev.push({d:a.data,e:'🍃',t:`Análise foliar${a.talhao?' · '+a.talhao:''}`});
- for(const a of D.acoesOk)ev.push({d:(a.o.em||'').slice(0,10)||a.v.data,e:'🏅',t:'Ação concluída: '+a.t});
- if(ev.length<2)return'';
- ev.sort((a,b)=>String(b.d).localeCompare(String(a.d)));
- return`<div class="sec"><div class="sec-h"><h2>Sua jornada</h2></div><div class="card">${ev.slice(0,12).map(x=>`<div class="jr"><div class="ic">${x.e}</div><div><div class="b sm">${esc(x.t)}</div><div class="xs mut">${fdl(x.d)}</div></div></div>`).join('')}</div></div>`}
-
 /* ---------- Visitas ---------- */
 const ptitle=(t,d)=>`<div class="card ptitle"><h2>${t}</h2><p>${d}</p></div>`;
 function pgVisitas(){
@@ -581,6 +570,7 @@ function abrirVisita(id){const v=(D.visitas||[]).find(x=>x.id===id);if(!v)return
   ${fs.length?`<div class="gal">${fs.map(f=>{fotos.push({f,o,v});return`<img src="${esc(U(f))}" alt="" loading="lazy" data-lb="v" data-i="${fotos.length-1}">`}).join('')}</div>`:''}
   ${o.acao?`<div class="reco ${o.acao.st==='feito'?'':'w'}"><h4>${o.acao.st==='feito'?'✅ Ação concluída':'👉 Ação combinada'}</h4><div>${esc(o.acao.t)}${o.acao.prazo?` <span class="xs mut">· prazo ${fd(o.acao.prazo)}</span>`:''}</div>${o.acao.res?`<div class="xs mut" style="margin-top:4px">${esc(o.acao.res)}</div>`:''}${v.status==='realizada'?acaoResp({...o.acao,o,v}):''}</div>`:''}</div>`}).join('');
  sheet(`${cap(v.tipo)} · ${fd(v.data)}`,`<div class="stack">
+  ${v.status==='realizada'?falaBtn(v.id,'Ouvir o relatório desta visita').replace('class="fala"','class="fala big"'):''}
   ${audioCard(v,'Recado desta visita')}
   ${v.conclusao||v.relatorio?`<div><div class="xs mut b" style="margin-bottom:6px;letter-spacing:.06em;text-transform:uppercase">Resumo do consultor</div><p class="quote">${esc(v.conclusao||v.relatorio)}</p></div>`:''}
   ${obsH?`<div class="card">${obsH}</div>`:''}
@@ -642,9 +632,7 @@ function pgLavoura(){const p=D.produtor;
  return`<div class="stack">
  <div class="card"><h2 style="margin-bottom:4px;font-size:20px">🌳 Sua lavoura</h2><p class="mut sm" style="margin:0 0 14px">Os dados da propriedade e a evolução do seu solo.</p>${kv.length?`<div class="kv">${kv.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>`:'<div class="mut sm">Os dados da propriedade serão completados pelo seu consultor.</div>'}</div>
  ${semGrid()}
- ${tal.length?`<div class="sec"><div class="sec-h"><h2>Talhões</h2><span class="sp"></span><span class="xs mut">${tal.length}</span></div><div class="tal">${tal.map(t=>`<div class="card"><div class="row"><h3>${esc(t.nome)}</h3><span class="sp"></span>${t.irrigado==='nao'?'<span class="pill p-mut">Sequeiro</span>':'<span class="pill p-ok">💧 Irrigado</span>'}</div>
-  <div class="sm mut" style="margin-top:6px">${esc([t.variedade,t.especie].filter(Boolean).join(' · '))}</div>
-  <div class="meta">${[t.area&&t.area+' ha',t.plantas&&Number(String(t.plantas).replace(/\D/g,'')).toLocaleString('pt-BR')+' plantas',t.plantio&&'plantio '+t.plantio,t.espLinha&&t.espPlanta&&t.espLinha+' × '+t.espPlanta+' m',t.prodEsp&&'meta '+t.prodEsp+' sc/ha'].filter(Boolean).map(x=>`<span class="pill p-gold">${esc(x)}</span>`).join('')}</div></div>`).join('')}</div></div>`:''}
+ ${regiaoCard()}
  ${mapa()}${antesDepois()}
  ${soloH}${folH}${aguaH}
  ${!soloH&&!folH&&!aguaH?`<div class="card empty"><img src="bird.webp" alt="">As análises de solo, folha e água aparecem aqui assim que forem feitas.</div>`:''}
@@ -689,7 +677,7 @@ let SHEETFOTOS=[];
 function sheet(title,html,{fotos}={}){SHEETFOTOS=fotos||[];const el=document.createElement('div');el.className='sheet';
  el.innerHTML=`<div class="box" role="dialog" aria-modal="true"><div class="hd"><h2>${esc(title)}</h2><button class="x" aria-label="Fechar">${I('x')}</button></div><div class="bd">${html}</div></div>`;
  document.body.appendChild(el);document.body.style.overflow='hidden';
- const close=()=>{el.remove();document.body.style.overflow=''};
+ const close=()=>{el.remove();document.body.style.overflow='';try{para()}catch{}};
  el.addEventListener('click',e=>{if(e.target===el||e.target.closest('.x'))close()});
  history.pushState({sheet:1},'');const onPop=()=>{close();removeEventListener('popstate',onPop)};addEventListener('popstate',onPop);
 }
@@ -804,7 +792,7 @@ function marcaAba(t){const a=lsGet('abas',[]);if(!a.includes(t)){a.push(t);lsSet
 /* ---------- semáforo da lavoura ---------- */
 const nrm=x=>String(x||'').trim().toLowerCase();
 function semaforo(){
- const tal=(D.produtor.talhoes||[]).map(t=>({nome:t.nome,area:t.area,k:nrm(t.nome)}));
+ const tal=(D.produtor.talhoes||[]).map(t=>({...t,k:nrm(t.nome)}));
  const map={};for(const t of tal)map[t.k]=t;
  const hoje=TODAY();
  // observações por talhão, da visita mais recente que olhou aquele talhão
@@ -836,13 +824,14 @@ function semResumo(){const l=semaforo().filter(t=>t.st!=='cinza');if(!l.length)r
   <div class="sp"><div class="xs mut b up">Semáforo da lavoura</div><div class="b">${msg}</div>
   <div class="xs mut">${[c.verde&&c.verde+' em dia',c.amar&&c.amar+' em atenção',c.verm&&c.verm+' para agir'].filter(Boolean).join(' · ')}</div></div>${I('chev')}</div></div>`}
 function semGrid(){const l=semaforo();if(!l.length)return'';
- return`<div class="sec" id="semaforo"><div class="sec-h"><h2>🚦 Semáforo da lavoura</h2></div>
+ return`<div class="sec" id="semaforo"><div class="sec-h"><h2>🚦 Seus talhões</h2></div>
  <p class="sm mut" style="margin:-4px 2px 12px">A situação de cada talhão pela última visita técnica. Toque para ver os detalhes.</p>
- <div class="semg">${l.map((t,i)=>{const [cor,lab,em]=STC[t.st];return`<button class="semt" data-sem="${i}" style="--c:${cor}"><span class="dot"></span><b>${esc(t.nome)}</b><span class="lab">${lab}</span><small>${esc(t.why[0]||'')}</small>${t.area?`<small class="ar">${esc(t.area)} ha</small>`:''}</button>`}).join('')}</div>
+ <div class="semg">${l.map((t,i)=>{const [cor,lab,em]=STC[t.st];return`<button class="semt" data-sem="${i}" style="--c:${cor}"><span class="dot"></span><b>${esc(t.nome)}</b><span class="lab">${lab}</span><small>${esc(t.why[0]||'')}</small><small class="ar">${esc([t.variedade,t.area&&t.area+' ha',t.irrigado==='nao'?'sequeiro':t.irrigado?'irrigado':''].filter(Boolean).join(' · '))}</small></button>`}).join('')}</div>
  <div class="xs mut" style="margin:10px 2px 0">🟢 tudo certo · 🟡 atenção · 🔴 agir agora · ⚪ ainda sem observações</div></div>`}
 function semDetalhe(i){const t=semaforo()[i];if(!t)return;const [cor,lab]=STC[t.st];
  const fotos=t.obs.flatMap(o=>(o.fotos||[]).filter(U));
- sheet(t.nome,`<div class="stack"><div class="card" style="border-left:6px solid ${cor}"><div class="b" style="color:${cor}">${lab}</div><ul class="why">${t.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>${t.v?`<div class="xs mut">Última visita que olhou este talhão: ${fdl(t.v.data)}</div>`:''}</div>
+ const info=[t.variedade&&t.variedade+(t.especie?' ('+t.especie+')':''),t.area&&t.area+' ha',t.plantas&&Number(String(t.plantas).replace(/\D/g,'')).toLocaleString('pt-BR')+' plantas',t.plantio&&'plantio '+t.plantio,t.espLinha&&t.espPlanta&&t.espLinha+' × '+t.espPlanta+' m',t.irrigado==='nao'?'sequeiro':t.irrigado?'irrigado':'',t.prodEsp&&'meta '+t.prodEsp+' sc/ha'].filter(Boolean);
+ sheet(t.nome,`<div class="stack">${info.length?`<div class="meta" style="margin:0">${info.map(x=>`<span class="pill p-gold">${esc(x)}</span>`).join('')}</div>`:''}<div class="card" style="border-left:6px solid ${cor}"><div class="b" style="color:${cor}">${lab}</div><ul class="why">${t.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>${t.v?`<div class="xs mut">Última visita que olhou este talhão: ${fdl(t.v.data)}</div>`:''}</div>
  ${t.obs.length?t.obs.map(o=>{const m=TEMAS[o.tema]||TEMAS.geral;return`<div class="card"><div class="row" style="gap:8px;flex-wrap:wrap"><span class="tema"><i style="background:${m.c}"></i>${m.e} ${esc(m.n)}</span>${o.sev&&SEV[o.sev]?`<span class="pill ${SEV[o.sev][1]}">Intensidade ${SEV[o.sev][0].toLowerCase()}</span>`:''}</div>${o.texto?`<p class="sm" style="margin:8px 0 0">${esc(o.texto)}</p>`:''}${o.acao?`<div class="xs" style="margin-top:6px"><b>O que fazer:</b> ${esc(o.acao.t)}</div>`:''}</div>`}).join(''):''}
  ${fotos.length?`<div class="thumbs">${fotos.slice(0,8).map((f,j)=>`<img src="${esc(U(f))}" alt="" data-lb="sheet" data-i="${j}">`).join('')}</div>`:''}</div>`,{fotos:fotos.map(f=>({f}))})}
 
@@ -924,6 +913,7 @@ const CQ=[
   ['av1','⭐','Voz ativa','Avaliou uma visita',c=>[c.avs,1]],
   ['av5','🗣️','Opinião que conta','Avaliou 5 visitas',c=>[c.avs,5]],
   ['aud','🎧','Ouvidos atentos','Ouviu um recado do consultor',c=>[c.f.aud?1:0,1]],
+  ['fala','🔊','Relatório na palma da mão','Ouviu o relatório falado de uma visita',c=>[c.f.fala?1:0,1]],
   ['push','🔔','Sempre por dentro','Ativou os avisos no celular',c=>[c.f.push?1:0,1]],
   ['exp','🧭','Explorador','Abriu todas as abas do portal',c=>[c.abas,4]],
   ['d7','📱','Frequentador','Abriu o portal em 7 dias diferentes',c=>[c.diasP,7]],
@@ -942,7 +932,7 @@ function cqCard(){const l=conquistas();const ok=l.filter(x=>x.ok);const seen=lsG
  </div></div>`}
 function cqTodas(){const l=conquistas();const cats=[...new Set(l.map(x=>x.cat))];
  sheet(`Conquistas · ${l.filter(x=>x.ok).length} de ${l.length}`,`<div class="stack"><p class="sm mut" style="margin:0">Toque numa conquista desbloqueada para compartilhar no story do Instagram.</p>${cats.map(c=>`<div><div class="xs mut b up" style="margin:4px 2px 8px">${esc(c)}</div><div class="bgrid">${l.filter(x=>x.cat===c).map(x=>`<${x.ok?`button data-cqs="${x.id}"`:'div'} class="bdg ${x.ok?'ok':'lock'}"><span>${x.e}</span><b>${esc(x.n)}</b><small>${esc(x.d)}</small>${!x.ok&&x.goal>1?`<div class="cbar sm"><i style="width:${Math.round(100*x.cur/x.goal)}%"></i></div><small>${x.cur}/${x.goal}</small>`:''}${x.ok?'<em class="shr">📲 Compartilhar</em>':''}</${x.ok?'button':'div'}>`).join('')}</div></div>`).join('')}</div>`)}
-function checaConquistas(){if(!D)return;const ok=conquistas().filter(x=>x.ok);const seen=lsGet('cq',null);
+function checaConquistas(){if(!D)return;if(typeof FALA!=='undefined'&&FALA.on){setTimeout(checaConquistas,4000);return}const ok=conquistas().filter(x=>x.ok);const seen=lsGet('cq',null);
  if(seen==null){lsSet('cq',ok.map(x=>x.id));if(ok.length)setTimeout(()=>celebra(null,ok.length),900);return}
  const novas=ok.filter(x=>!seen.includes(x.id));if(!novas.length)return;lsSet('cq',[...seen,...novas.map(x=>x.id)]);setTimeout(()=>celebra(novas),500)}
 function celebra(novas,total){confete();const el=document.createElement('div');el.className='cqpop';
@@ -962,8 +952,8 @@ async function pushEstado(){try{if(!pushOk()||!D.pushKey){PUSHST=isIOS&&!standal
  const r=await navigator.serviceWorker.getRegistration('/');const s=r&&await r.pushManager.getSubscription();PUSHST=s?'on':'off';if(s)flag('push')}catch{PUSHST='off'}}
 function pushCard(){const h={
  on:`<div class="row"><span class="bell on">🔔</span><div class="sp"><div class="b">Avisos ativados</div><div class="xs mut">Você recebe no celular quando chegar relatório, recado ou visita marcada.</div></div><button class="lnk" id="pushoff">Desativar</button></div>`,
- off:`<div class="row"><span class="bell">🔔</span><div class="sp"><div class="b">Receba avisos no celular</div><div class="xs mut">Relatório novo, recado do consultor e lembrete na véspera da visita. Sem WhatsApp no meio.</div></div></div><button class="btn gold" id="pushon" style="width:100%;margin-top:12px">${I('check')}Ativar avisos</button>`,
- ios:`<div class="row"><span class="bell">🔔</span><div class="sp"><div class="b">Avisos no iPhone</div><div class="xs mut">Toque em <b>Compartilhar</b> <span style="font-size:15px">⎋</span> e depois em <b>Adicionar à Tela de Início</b>. Abra o portal pelo novo ícone e ative os avisos aqui.</div></div></div>`,
+ off:`<div class="row"><span class="bell">🔔</span><div class="sp"><div class="b">Receba avisos no celular</div><div class="xs mut">Relatório novo, recado do consultor e lembrete na véspera da visita. Sem WhatsApp no meio.</div></div></div><div class="btns"><button class="btn gold" id="pushon">${I('check')}Ativar avisos</button><button class="btn ghost" id="pushdis">Agora não</button></div>`,
+ ios:`<div class="row"><span class="bell">🔔</span><div class="sp"><div class="b">Avisos no iPhone</div><div class="xs mut">Toque em <b>Compartilhar</b> <span style="font-size:15px">⎋</span> e depois em <b>Adicionar à Tela de Início</b>. Abra o portal pelo novo ícone e ative os avisos aqui.</div></div></div><button class="lnk" id="pushdis" style="margin-top:8px">Agora não</button>`,
  negado:`<div class="row"><span class="bell">🔕</span><div class="sp"><div class="b">Avisos bloqueados</div><div class="xs mut">Para receber avisos, libere as notificações deste site nas configurações do navegador.</div></div></div>`}[PUSHST];
  return h?`<div class="card pushc" id="pushc">${h}</div>`:''}
 const b64u=s=>{const p='='.repeat((4-s.length%4)%4);const b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))};
@@ -976,14 +966,14 @@ async function ativaPush(btn){btn.disabled=true;btn.textContent='Ativando…';
  catch(e){btn.disabled=false;btn.textContent='Tentar de novo';toast('Não foi possível ativar agora.')}}
 async function desativaPush(){try{const reg=await navigator.serviceWorker.getRegistration('/');const s=reg&&await reg.pushManager.getSubscription();if(s){await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:TOKEN,acao:'push_off',sub:s.toJSON()})}).catch(()=>{});await s.unsubscribe()}PUSHST='off';rerender();toast('Avisos desativados.')}catch{toast('Não foi possível desativar.')}}
 
-/* ---------- indicar a RIDAN ---------- */
-function indicarCard(){return`<div class="card indica"><div class="row"><span style="font-size:30px">💌</span><div class="sp"><div class="b">Conhece alguém que planta café?</div><div class="xs mut">Indique a RIDAN para um vizinho ou amigo.</div></div></div><button class="btn wa" id="indicar" style="width:100%;margin-top:12px">${I('wa')}Indicar pelo WhatsApp</button></div>`}
 
 document.addEventListener('click',e=>{
  const sm=e.target.closest('[data-sem]');if(sm){semDetalhe(+sm.dataset.sem);return}
  if(e.target.closest('#cqall')){cqTodas();return}
  const po=e.target.closest('#pushon');if(po){ativaPush(po);return}
  if(e.target.closest('#pushoff')){desativaPush();return}
+ if(e.target.closest('#pushdis')){lsSet('pushdis',1);$('#pushc')?.remove();toast('Tudo bem. Dá para ativar depois no fim da página.');return}
+ if(e.target.closest('#pushon2')){lsSet('pushdis',0);go('inicio');setTimeout(()=>{rerender();$('#pushc')?.scrollIntoView({behavior:'smooth',block:'center'})},80);return}
  if(e.target.closest('#indicar')){flag('ind');const txt=`Olá! Sou atendido pela RIDAN Cafeicultura, consultoria em café aqui no Nordeste, e recomendo. Conheça: https://produtor.ridancafeicultura.com e o Instagram @ridancafeicultura. Para falar com eles: https://wa.me/5584976048803`;open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');return}
  if(e.target.closest('.audio .play'))flag('aud');
 },true);
@@ -1038,6 +1028,34 @@ async function compartilhaConquista(id){const x=conquistas().find(c=>c.id===id);
  sb.onclick=async()=>{try{await navigator.share({files:[file],title:'Conquista: '+x.n});flag('shr')}catch(e){if(e&&e.name!=='AbortError')toast('Não foi possível abrir o compartilhamento.')}};
  db.onclick=()=>{const a=document.createElement('a');a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();flag('shr');toast('Imagem salva. Publique no story pelo Instagram.')}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cqs]');if(!b)return;e.preventDefault();e.stopPropagation();const pop=b.closest('.cqpop');if(pop)pop.remove();compartilhaConquista(b.dataset.cqs)},true);
+
+
+/* ---------- relatório falado ---------- */
+const FALA={on:false,id:''};
+const podeFalar=()=>'speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+function vozBR(){const vs=speechSynthesis.getVoices();return vs.find(v=>/pt[-_]BR/i.test(v.lang)&&/google|luciana|francisca|natural/i.test(v.name))||vs.find(v=>/pt[-_]BR/i.test(v.lang))||vs.find(v=>/^pt/i.test(v.lang))||null}
+const fim=t=>{t=String(t).trim();return /[.!?]$/.test(t)?t:t+'.'};
+const dataFalada=d=>{const x=P(d);return`${DIAS[x.getDay()]}, ${x.getDate()} de ${MESL[x.getMonth()]}`};
+function textoVisita(v){const cs=(v.consultores||[]).map(id=>first(D.consById[id]?.nome)).filter(Boolean);const L=[];
+ L.push(`Visita técnica de ${dataFalada(v.data)}${cs.length?', com '+cs.join(' e '):''}.`);
+ if(v.conclusao||v.relatorio)L.push('Resumo do consultor: '+fim(v.conclusao||v.relatorio));
+ const obs=v.obs||[];if(obs.length)L.push(`Foram feitas ${obs.length} observaç${obs.length>1?'ões':'ão'} na lavoura.`);
+ obs.forEach((o,i)=>{const m=TEMAS[o.tema]||TEMAS.geral;L.push(`${obs.length>1?'Observação '+(i+1)+': ':''}${m.n}${o.talhao?', no '+o.talhao:''}${o.sev&&SEV[o.sev]?', com intensidade '+SEV[o.sev][0].toLowerCase():''}.`);if(o.texto)L.push(fim(o.texto));
+  if(o.acao)L.push(o.acao.st==='feito'?'Ação já concluída: '+o.acao.t+'.':`O que fazer: ${o.acao.t}${o.acao.prazo?', até '+dataFalada(o.acao.prazo):''}.`)});
+ if(v.retorno&&v.retorno>=TODAY())L.push(`O próximo retorno está previsto para ${MESL[P(v.retorno).getMonth()]}.`);
+ L.push('Qualquer dúvida, fale com seu consultor pelo WhatsApp.');return L.join(' ')}
+function textoAcoes(){const l=D.acoesPend;if(!l.length)return'';return`Você tem ${l.length} aç${l.length>1?'ões':'ão'} para fazer. `+l.map((a,i)=>`Ação ${i+1}: ${a.t}${a.o.talhao?', no '+a.o.talhao:''}${a.prazo?', até '+dataFalada(a.prazo):''}.`).join(' ')}
+function pedacos(t){const out=[];for(const fr of String(t).replace(/\s+/g,' ').match(/[^.!?]+[.!?]*/g)||[]){let s=fr.trim();while(s.length>180){const k=s.lastIndexOf(',',180);const c=k>60?k+1:180;out.push(s.slice(0,c));s=s.slice(c).trim()}if(s)out.push(s)}return out}
+function para(){try{speechSynthesis.cancel()}catch{}FALA.on=false;FALA.id='';$$('[data-fala]').forEach(b=>{b.classList.remove('on');b.innerHTML=b.dataset.lbl})}
+function falar(id,texto,btn){if(FALA.on&&FALA.id===id){para();return}para();if(!texto)return;
+ const ps=pedacos(texto);const voz=vozBR();FALA.on=true;FALA.id=id;
+ $$(`[data-fala="${id}"]`).forEach(b=>{b.classList.add('on');b.innerHTML='⏹ Parar'});
+ ps.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang='pt-BR';if(voz)u.voice=voz;u.rate=.95;if(i===ps.length-1)u.onend=()=>{if(FALA.id===id)para()};u.onerror=()=>{};speechSynthesis.speak(u)});flag('fala')}
+const falaBtn=(id,lbl)=>podeFalar()?`<button class="fala" data-fala="${esc(id)}" data-lbl="${esc('🔊 '+lbl)}">🔊 ${esc(lbl)}</button>`:'';
+if(podeFalar()){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fala]');if(!b)return;e.preventDefault();e.stopPropagation();const id=b.dataset.fala;
+ if(id==='acoes')falar(id,textoAcoes(),b);else{const v=(D.visitas||[]).find(x=>x.id===id);if(v)falar(id,textoVisita(v),b)}},true);
+addEventListener('pagehide',para);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')para()});
 
 /* ---------- eventos ---------- */
 document.addEventListener('click',e=>{

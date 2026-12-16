@@ -1,0 +1,12 @@
+name: Avisos do portal
+on:
+  schedule:
+    - cron: "*/30 10-23 * * *"
+  workflow_dispatch:
+jobs:
+  avisos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Enviar avisos pendentes aos produtores
+        run: curl -fsS --max-time 120 "https://izkascraksqwzhjetmpb.supabase.co/functions/v1/portal?cron=1"
